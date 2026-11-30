@@ -1546,6 +1546,69 @@ V:sticka|sticker|stack|stuckit|pistää; lähteä (ark.)
 V:brinna|brinner|brann|brunnit|palaa
 V:slå|slår|slog|slagit|lyödä
 V:gå|går|gick|gått|mennä, kävellä
+V:be|ber|bad|bett|pyytää; rukoilla
+V:binda|binder|band|bundit|sitoa
+V:bryta|bryter|bröt|brutit|rikkoa, murtaa; katkaista
+V:falla|faller|föll|fallit|pudota, kaatua
+V:fara|far|for|farit|matkustaa, lähteä
+V:finna|finner|fann|funnit|löytää (kirjak.)
+V:flyta|flyter|flöt|flutit|kellua, virrata
+V:glida|glider|gled|glidit|liukua
+V:hugga|hugger|högg|huggit|hakata, pistää (puukolla)
+V:kliva|kliver|klev|klivit|astua, kiivetä
+V:knyta|knyter|knöt|knutit|solmia, sitoa
+V:krypa|kryper|kröp|krupit|ryömiä, konttia
+V:lida|lider|led|lidit|kärsiä
+V:njuta|njuter|njöt|njutit|nauttia
+V:rida|rider|red|ridit|ratsastaa
+V:riva|river|rev|rivit|repiä; purkaa (talo)
+V:rinna|rinner|rann|runnit|virrata, valua
+V:skrika|skriker|skrek|skrikit|huutaa, kirkua
+V:skära|skär|skar|skurit|leikata
+V:slita|sliter|slet|slitit|kuluttaa; raataa; repiä
+V:slippa|slipper|slapp|sluppit|päästä (jostakin), välttyä
+V:smyga|smyger|smög|smugit|hiipiä
+V:spricka|spricker|sprack|spruckit|haljeta, revetä
+V:stjäla|stjäl|stal|stulit|varastaa
+V:stryka|stryker|strök|strukit|silittää (vaatteita); pyyhkiä yli
+V:svära|svär|svor|svurit|kiroilla; vannoa
+V:tiga|tiger|teg|tigit|vaieta, olla hiljaa
+V:vika|viker|vek|vikit|taittaa
+V:vrida|vrider|vred|vridit|vääntää, kääntää
+V:svälta|svälter|svalt|svultit|nähdä nälkää
+V:strida|strider|stred|stridit|taistella, kiistellä
+V:duga|duger|dög|dugt|kelvata
+V:nysa|nyser|nös|nysit|aivastaa
+V:tjuta|tjuter|tjöt|tjutit|ulvoa; itkeä (ark.)
+V:beskriva|beskriver|beskrev|beskrivit|kuvailla, kuvata
+V:föreslå|föreslår|föreslog|föreslagit|ehdottaa
+V:påstå|påstår|påstod|påstått|väittää
+V:anse|anser|ansåg|ansett|olla sitä mieltä, pitää jonakin
+V:inse|inser|insåg|insett|tajuta, oivaltaa
+V:uppstå|uppstår|uppstod|uppstått|syntyä, aiheutua
+V:bestå|består|bestod|bestått|koostua; säilyä
+V:uppfinna|uppfinner|uppfann|uppfunnit|keksiä (laite)
+V:framgå|framgår|framgick|framgått|käydä ilmi
+V:ingå|ingår|ingick|ingått|sisältyä
+V:begå|begår|begick|begått|tehdä (rikos, virhe)
+V:anta|antar|antog|antagit|olettaa; hyväksyä
+V:uppta|upptar|upptog|upptagit|viedä (aikaa, tilaa)
+V:erbjuda|erbjuder|erbjöd|erbjudit|tarjota
+V:avbryta|avbryter|avbröt|avbrutit|keskeyttää
+V:uppge|uppger|uppgav|uppgett|ilmoittaa, kertoa
+V:medge|medger|medgav|medgett|myöntää
+V:överge|överger|övergav|övergett|hylätä, jättää
+V:förlåta|förlåter|förlät|förlåtit|antaa anteeksi
+V:förbli|förblir|förblev|förblivit|pysyä, jäädä
+V:utgå|utgår|utgick|utgått|lähteä (jostakin), perustua
+V:motstå|motstår|motstod|motstått|vastustaa, kestää
+V:dölja|döljer|dolde|dolt|salata, kätkeä
+V:glädja|gläder|gladde|glatt|ilahduttaa
+V:böra|bör|borde|bort|pitäisi
+V:leva|lever|levde|levt|elää
+V:sprida|sprider|spred/spridde|spridit/spritt|levittää
+V:slåss|slåss|slogs|slagits|tapella
+V:synas|syns|syntes|synts|näkyä
 `;
 
 const KELLY_RAW = `andra|#||A1|toinen (järjestysluku)|
@@ -9972,7 +10035,528 @@ klagan|n|en|C2||
 kvitt|N||C2||
 planta|v|att|C2||
 toppen|a||C2||
-tvåsidig|a||C2||`;
+tvåsidig|a||C2||
+ännu|d||B1|vielä (myös komparatiivin kanssa: ännu bättre)|
+hellre|d||B1|mieluummin|
+mest|d||A2|eniten, enimmäkseen|
+icke|d||B2|ei (virallinen)|
+ej|d||B2|ei (virallinen, kirjoitettu)|
+bägge|r||B1|molemmat|
+varann|r||B2|toisiaan (= varandra)|
+antingen|c||B1|joko (antingen … eller = joko … tai)|
+härnäst|d||B2|seuraavaksi|
+inifrån|d||B2|sisältä päin|
+uppifrån|d||B2|ylhäältä päin|
+bakifrån|d||B2|takaa päin|
+baklänges|d||B2|takaperin|
+nedför|p||B2|alas (mäkeä, portaita)|
+därinne|d||B1|siellä sisällä|
+därute|d||B1|siellä ulkona|
+däruppe|d||B1|siellä ylhäällä|
+därnere|d||B1|siellä alhaalla|
+härinne|d||B1|täällä sisällä|
+härute|d||B1|täällä ulkona|
+häruppe|d||B1|täällä ylhäällä|
+härnere|d||B1|täällä alhaalla|
+imorse|d||B1|tänä aamuna (i morse)|
+inatt|d||B1|tänä yönä; viime yönä (i natt)|
+längesen|d||B2|kauan sitten (länge sedan)|
+iallafall|d||B1|joka tapauksessa, kuitenkin (i alla fall)|
+utifall|s||B2|siltä varalta että|
+innerst|d||B2|sisimmässä (innerst inne = pohjimmiltaan)|
+allesammans|r||B2|kaikki yhdessä|
+vartenda|r||B2|joka ikinen|
+alltmer|d||B2|yhä enemmän|
+framförallt|d||B1|ennen kaikkea (framför allt)|
+olyckligtvis|d||B2|valitettavasti, ikävä kyllä|
+varsamt|d||B2|varovasti, hellävaraisesti|
+nattetid|d||B2|öisin|
+dagtid|d||B2|päiväsaikaan|
+kvickt|d||B2|nopeasti, ripeästi|
+högljutt|d||B2|äänekkäästi|
+spårlöst|d||B2|jäljettömiin|
+inofficiellt|d||B2|epävirallisesti|
+barfota|d||B2|paljain jaloin|
+godnatt|i||A1|hyvää yötä|
+godmorgon|i||A1|hyvää huomenta|
+goddag|i||A1|hyvää päivää|
+godkväll|i||A1|hyvää iltaa|
+tjena|i||A2|moi, terve (ark.)|
+jaha|i||A2|ahaa, vai niin|
+tja|i||A2|no, tuota|
+jodå|i||B1|kyllä vain, kyllähän|
+nåväl|i||B2|no hyvä on|
+hoppsan|i||B1|hupsis|
+äsch|i||B1|äh, ei se mitään|
+nämen|i||B1|no mutta|
+ojdå|i||B1|voi ei, hups|
+tvungen|a||B1|pakotettu (vara tvungen att = olla pakko)|
+beredd|a||B1|valmis, valmistautunut|
+inblandad|a||B2|osallinen, sekaantunut|
+försvunnen|a||B1|kadonnut|
+oskadd|a||B2|vahingoittumaton|
+förtjusande|a||B2|ihastuttava|
+avstängd|a||B2|suljettu, pois päältä; erotettu|
+imponerad|a||B1|vaikuttunut|
+klädd|a||B1|pukeutunut|
+livrädd|a||B2|kauhuissaan, hyvin peloissaan|
+självisk|a||B1|itsekäs|
+riskabel|a||B2|riskialtis|
+feg|a||B1|pelkurimainen|
+pank|a||B2|rahaton, pennitön (ark.)|
+generad|a||B1|nolostunut, vaivaantunut|
+charmig|a||B1|hurmaava, viehättävä|
+oförskämd|a||B2|röyhkeä, epäkohtelias|
+motbjudande|a||B2|vastenmielinen|
+förlovad|a||B1|kihloissa|
+utmattad|a||B2|uupunut|
+förkyld|a||A2|vilustunut, flunssassa|
+förkrossad|a||B2|murtunut, musertunut|
+frustrerad|a||B1|turhautunut|
+deprimerande|a||B2|masentava|
+smickrad|a||B2|imarreltu|
+arrogant|a||B2|ylimielinen|
+nedlåtande|a||B2|alentuva|
+förlamad|a||B2|halvaantunut, lamaantunut|
+instabil|a||B2|epävakaa|
+oviktig|a||B2|merkityksetön, vähäpätöinen|
+lönlös|a||B2|turha, hyödytön|
+intakt|a||B2|ehjä, koskematon|
+ogift|a||B1|naimaton|
+otålig|a||B1|kärsimätön|
+opålitlig|a||B2|epäluotettava|
+snål|a||B1|kitsas, saita|
+grinig|a||B2|kiukkuinen, kärttyinen|
+hänsynslös|a||B2|häikäilemätön|
+slarvig|a||B1|huolimaton|
+ljuvlig|a||B2|ihana, suloinen|
+otacksam|a||B2|kiittämätön|
+ovärderlig|a||B2|korvaamaton, mittaamattoman arvokas|
+okänslig|a||B2|tunteeton, välinpitämätön|
+egoistisk|a||B2|itsekäs|
+respektlös|a||B2|epäkunnioittava|
+vårdslös|a||B2|huolimaton, piittaamaton|
+rastlös|a||B2|levoton|
+tystlåten|a||B2|vähäpuheinen, hiljainen|
+klipsk|a||B2|nokkela, terävä|
+orädd|a||B2|peloton|
+girig|a||B2|ahne|
+hygglig|a||B2|kunnollinen, mukava|
+genant|a||B2|nolo, kiusallinen|
+ofarlig|a||B2|vaaraton|
+förödande|a||B2|tuhoisa|
+känslosam|a||B2|tunteellinen|
+simpel|a||B2|yksinkertainen; halpamainen|
+korrupt|a||B2|korruptoitunut|
+sorgsen|a||B2|surullinen, murheellinen|
+sentimental|a||B2|tunteileva|
+invecklad|a||B2|monimutkainen|
+skör|a||B2|hauras|
+överlycklig|a||B2|onnesta soikeana, ylionnellinen|
+sysselsatt|a||B2|työllistetty; kiireinen|
+maktlös|a||B2|voimaton|
+påstådd|a||B2|väitetty|
+insatt|a||B2|perehtynyt (vara insatt i = tuntea hyvin)|
+topphemlig|a||B2|erittäin salainen|
+konfidentiell|a||B2|luottamuksellinen|
+obeväpnad|a||B2|aseeton|
+skräckslagen|a||B2|kauhistunut|
+sarkastisk|a||B2|sarkastinen|
+stressig|a||B1|stressaava, kiireinen|
+gullig|a||A2|söpö, suloinen|
+schysst|a||B1|reilu, kiva (ark.)|
+märkvärdig|a||B2|merkillinen, ihmeellinen|
+rörig|a||B1|sotkuinen, sekava|
+otäck|a||B1|inhottava, pelottava|
+kuslig|a||B2|aavemainen, karmiva|
+mållös|a||B2|sanaton|
+kallblodig|a||B2|kylmäverinen|
+avskyvärd|a||B2|inhottava, iljettävä|
+ynklig|a||B2|surkea, säälittävä|
+ondskefull|a||B2|pahantahtoinen, ilkeä|
+nygift|a||B2|vastanainut|
+oäkta|a||B2|epäaito, väärennetty|
+påklädd|a||B1|puettu, vaatteet päällä|
+rostig|a||B2|ruosteinen|
+ohövlig|a||B2|epäkohtelias|
+suddig|a||B2|epäselvä, sumea|
+obemärkt|a||B2|huomaamaton|
+förklädd|a||B2|valepukuinen|
+skottsäker|a||B2|luodinkestävä|
+antagen|a||B2|hyväksytty (opiskelijaksi)|
+uttorkad|a||B2|kuivunut, nestehukassa|
+fingeravtryck|t|ett|B2|sormenjälki|
+inbrott|t|ett|B1|murto|
+ledtråd|n|en|B1|vihje, johtolanka|
+utpressning|n|en|B2|kiristys|
+självförsvar|t|ett|B2|itsepuolustus|
+tatuering|n|en|B1|tatuointi|
+gömställe|t|ett|B2|piilopaikka|
+olyckshändelse|n|en|B2|tapaturma, onnettomuus|
+bilolycka|n|en|B1|auto-onnettomuus|
+blodtryck|t|ett|B1|verenpaine|
+sköterska|n|en|A2|sairaanhoitaja|
+psykiater|n|en|B2|psykiatri|
+servitris|n|en|A2|tarjoilija (nainen)|
+efterrätt|n|en|A2|jälkiruoka|
+dessert|n|en|A2|jälkiruoka|
+blåmärke|t|ett|B1|mustelma|
+medkänsla|n|en|B2|myötätunto|
+skuldkänsla|n|en|B2|syyllisyydentunne|
+förnamn|t|ett|A1|etunimi|
+handstil|n|en|B1|käsiala|
+hjärnskakning|n|en|B2|aivotärähdys|
+armband|t|ett|B1|rannekoru|
+fotspår|t|ett|B2|jalanjälki|
+ägodel|n|en|B2|omaisuus(esine) (mon. ägodelar = tavarat)|
+ytterdörr|n|en|B1|ulko-ovi|
+giftermål|t|ett|B2|avioliitto, naimisiinmeno|
+picknick|n|en|B1|piknik, eväsretki|
+röntgen|n|en|B2|röntgen(kuvaus)|
+antibiotika|N||B2|antibiootit|
+genväg|n|en|B1|oikotie|
+förnödenheter|N||B2|tarvikkeet, elintarvikkeet|
+blöja|n|en|B1|vaippa|
+solglasögon|N||A2|aurinkolasit|
+flingor|N||A2|murot (aamiaishiutaleet)|
+pannkaka|n|en|A2|pannukakku, ohukainen|
+hamburgare|n|en|A2|hampurilainen|
+frisyr|n|en|B1|kampaus, hiustyyli|
+motell|t|ett|B1|motelli|
+tidsfråga|n|en|B2|ajan kysymys|
+livvakt|n|en|B2|henkivartija|
+utegångsförbud|t|ett|B2|ulkonaliikkumiskielto; kotiintuloaika|
+rumskompis|n|en|B1|kämppäkaveri, huonetoveri|
+smekmånad|n|en|B1|häämatka, kuherruskuukausi|
+karantän|n|en|B2|karanteeni|
+inkräktare|n|en|B2|tunkeilija|
+tupplur|n|en|B1|nokoset|
+medhjälpare|n|en|B2|avustaja, apulainen|
+autograf|n|en|B1|nimikirjoitus|
+hotellrum|t|ett|A2|hotellihuone|
+läppstift|t|ett|B1|huulipuna|
+underverk|t|ett|B2|ihme|
+magiker|n|en|B1|taikuri|
+komiker|n|en|B1|koomikko|
+nödsituation|n|en|B2|hätätilanne|
+nödfall|t|ett|B2|hätätapaus (i nödfall = hädän tullen)|
+bröllopsdag|n|en|B1|hääpäivä|
+alkoholist|n|en|B1|alkoholisti|
+överdos|n|en|B2|yliannostus|
+hjärtattack|n|en|B1|sydänkohtaus|
+hjärtinfarkt|n|en|B2|sydäninfarkti|
+stroke|n|en|B2|aivohalvaus|
+pest|n|en|B2|rutto|
+återvändsgränd|n|en|B2|umpikuja|
+budbärare|n|en|B2|viestinviejä|
+barnvakt|n|en|A2|lapsenvahti|
+alibi|t|ett|B2|alibi|
+brottsplats|n|en|B2|rikospaikka|
+skottlossning|n|en|B2|ammuskelu|
+seriemördare|n|en|B2|sarjamurhaaja|
+detektiv|n|en|B1|etsivä|
+konstapel|n|en|B2|konstaapeli|
+skurk|n|en|B1|roisto, konna|
+djungel|n|en|B1|viidakko|
+dejt|n|en|A2|treffit|
+team|t|ett|A2|tiimi, joukkue|
+kilo|t|ett|A1|kilo|
+trubbel|t|ett|B2|hankaluudet, harmi (ark.)|
+nonsens|n|en|B2|hölynpöly|
+kokain|n|en|B2|kokaiini|
+knark|t|ett|B2|huume(et) (ark.)|
+terapeut|n|en|B1|terapeutti|
+psykopat|n|en|B2|psykopaatti|
+bårhus|t|ett|B2|ruumishuone|
+skytt|n|en|B2|ampuja|
+nattklubb|n|en|B1|yökerho|
+parkeringsplats|n|en|A2|pysäköintipaikka|
+otrohet|n|en|B2|uskottomuus|
+lärling|n|en|B2|oppipoika, oppisopimusopiskelija|
+strömavbrott|t|ett|B1|sähkökatko|
+rörmokare|n|en|B1|putkimies|
+omtanke|n|en|B1|huolenpito, välittäminen|
+livstecken|t|ett|B2|elonmerkki|
+souvenir|n|en|A2|matkamuisto|
+sköldpadda|n|en|B1|kilpikonna|
+lunginflammation|n|en|B2|keuhkokuume|
+levebröd|t|ett|B2|elanto, leipätyö|
+miljonär|n|en|B1|miljonääri|
+födelsedagsfest|n|en|A2|syntymäpäiväjuhlat|
+ögonkontakt|n|en|B2|katsekontakti|
+fosterhem|t|ett|B2|sijaisperhe, sijaiskoti|
+bankkonto|t|ett|B1|pankkitili|
+delfin|n|en|B1|delfiini|
+balett|n|en|B1|baletti|
+syndabock|n|en|B2|syntipukki|
+trädgårdsmästare|n|en|B2|puutarhuri|
+kompass|n|en|B1|kompassi|
+besöksförbud|t|ett|B2|lähestymiskielto|
+förkläde|t|ett|B1|esiliina|
+praktikant|n|en|B1|harjoittelija|
+styvmor|n|en|B1|äitipuoli|
+styvfar|n|en|B1|isäpuoli|
+talesätt|t|ett|B2|sanonta|
+keps|n|en|A2|lippalakki|
+lemonad|n|en|A2|limonadi|
+punktering|n|en|B2|rengasrikko|
+handled|n|en|B1|ranne|
+småbarn|t|ett|B1|pikkulapsi|
+magkänsla|n|en|B2|vaisto, mutu|
+omväg|n|en|B1|kiertotie|
+pratstund|n|en|B2|juttutuokio|
+kackerlacka|n|en|B2|torakka|
+kvarsittning|n|en|B1|jälki-istunto|
+omväxling|n|en|B2|vaihtelu|
+vigselring|n|en|B2|vihkisormus|
+brännskada|n|en|B2|palovamma|
+nystart|n|en|B2|uusi alku|
+löneförhöjning|n|en|B2|palkankorotus|
+hemmafru|n|en|B1|kotiäiti, kotirouva|
+förklädnad|n|en|B2|valepuku|
+uppfart|n|en|B2|ajotie, pihatie|
+övervakningskamera|n|en|B2|valvontakamera|
+gästrum|t|ett|B1|vierashuone|
+vanilj|n|en|A2|vanilja|
+apelsinjuice|n|en|A1|appelsiinimehu|
+dansgolv|t|ett|B1|tanssilattia|
+samtalsämne|t|ett|B1|puheenaihe|
+gentjänst|n|en|B2|vastapalvelus|
+tjänstgöring|n|en|B2|palvelus, työvuoro|
+vulkan|n|en|B1|tulivuori|
+fladdermus|n|en|B1|lepakko|
+bankrån|t|ett|B2|pankkiryöstö|
+örhänge|t|ett|B1|korvakoru|
+världsmästare|n|en|B1|maailmanmestari|
+brevbärare|n|en|A2|postinkantaja|
+labyrint|n|en|B2|labyrintti|
+själsfrände|n|en|B2|sielunkumppani|
+lögnhals|n|en|B2|valehtelija|
+biljard|n|en|B1|biljardi|
+mobilnummer|t|ett|A2|kännykkänumero|
+telefonsvarare|n|en|B1|puhelinvastaaja|
+generositet|n|en|B2|anteliaisuus|
+djurpark|n|en|A2|eläintarha|
+säkerhetsvakt|n|en|B1|vartija|
+nudlar|N||A2|nuudelit|
+näsblod|t|ett|B1|nenäverenvuoto|
+barnflicka|n|en|B2|lastenhoitaja|
+migrän|n|en|B2|migreeni|
+skärsår|t|ett|B2|viiltohaava|
+hårstrå|t|ett|B1|hius|
+omklädningsrum|t|ett|B1|pukuhuone|
+bakslag|t|ett|B2|takaisku|
+guldgruva|n|en|B2|kultakaivos|
+hedersord|t|ett|B2|kunniasana|
+örfil|n|en|B2|korvapuusti, läimäytys|
+blodgrupp|n|en|B1|veriryhmä|
+fåfänga|n|en|B2|turhamaisuus|
+fiasko|t|ett|B2|fiasko, täydellinen epäonnistuminen|
+handslag|t|ett|B1|kädenpuristus|
+leukemi|n|en|B2|leukemia|
+däggdjur|t|ett|B1|nisäkäs|
+smugglare|n|en|B2|salakuljettaja|
+livförsäkring|n|en|B2|henkivakuutus|
+nörd|n|en|B1|nörtti|
+träsk|t|ett|B2|suo, räme|
+kurir|n|en|B2|kuriiri, lähetti|
+proviant|n|en|B2|eväät, muonavarat|
+ödla|n|en|B1|lisko|
+dinosaurie|n|en|A2|dinosaurus|
+baksmälla|n|en|B1|krapula|
+affärsresa|n|en|B1|työmatka, liikematka|
+flygblad|t|ett|B2|lentolehtinen|
+epidemi|n|en|B2|epidemia|
+vårdnad|n|en|B2|huoltajuus|
+rampljus|t|ett|B2|parrasvalot (i rampljuset = julkisuudessa)|
+soptunna|n|en|A2|roska-astia|
+kalv|n|en|B1|vasikka|
+tystnadsplikt|n|en|B2|vaitiolovelvollisuus|
+tiggare|n|en|B2|kerjäläinen|
+hushållerska|n|en|B2|taloudenhoitaja|
+livsverk|t|ett|B2|elämäntyö|
+rakblad|t|ett|B2|partaterä|
+servett|n|en|A2|lautasliina|
+kattunge|n|en|A2|kissanpentu|
+känga|n|en|B1|varsikenkä, kenkä|
+kemtvätt|n|en|B2|kemiallinen pesula|
+ultraljud|t|ett|B2|ultraääni|
+valmöjlighet|n|en|B2|valinnanmahdollisuus|
+uggla|n|en|A2|pöllö|
+värdinna|n|en|B2|emäntä|
+köttfärslimpa|n|en|B1|lihamureke|
+ensamvarg|n|en|B2|yksinäinen susi|
+majonnäs|n|en|A2|majoneesi|
+felsteg|t|ett|B2|harha-askel|
+flyktväg|n|en|B2|pakotie|
+anteckningsbok|n|en|A2|muistikirja|
+återförening|n|en|B2|jälleennäkeminen, jälleenyhdistyminen|
+solljus|t|ett|B1|auringonvalo|
+tandkräm|n|en|A2|hammastahna|
+tandborste|n|en|A2|hammasharja|
+rådhus|t|ett|B1|raatihuone, kaupungintalo|
+dörrklocka|n|en|B1|ovikello|
+väntrum|t|ett|A2|odotushuone|
+gudfar|n|en|B2|kummisetä|
+fallskärm|n|en|B1|laskuvarjo|
+visitkort|t|ett|B1|käyntikortti|
+ekorre|n|en|A2|orava|
+barnhem|t|ett|B2|lastenkoti|
+hjärtslag|t|ett|B2|sydämenlyönti|
+klunk|n|en|B2|kulaus, siemaus|
+hemstad|n|en|A2|kotikaupunki|
+minnesförlust|n|en|B2|muistinmenetys|
+jordnötssmör|t|ett|A2|maapähkinävoi|
+jordnöt|n|en|A2|maapähkinä|
+stygn|t|ett|B2|tikki, ommel|
+evakuering|n|en|B2|evakuointi|
+privatdetektiv|n|en|B2|yksityisetsivä|
+ryggrad|n|en|B2|selkäranka|
+näsduk|n|en|A2|nenäliina|
+varmkorv|n|en|A2|hodari, nakkisämpylä|
+senap|n|en|A2|sinappi|
+orkan|n|en|B2|hirmumyrsky|
+atombomb|n|en|B2|atomipommi|
+födelsedagspresent|n|en|A2|syntymäpäivälahja|
+astronaut|n|en|B1|astronautti|
+tidvatten|t|ett|B2|vuorovesi|
+filmstjärna|n|en|B1|elokuvatähti|
+tonfisk|n|en|A2|tonnikala|
+ostron|t|ett|B2|osteri|
+diarré|n|en|B2|ripuli|
+ljusår|t|ett|B2|valovuosi|
+macka|n|en|A2|voileipä (ark.)|
+tjafs|t|ett|B2|kina, turha jankutus (ark.)|
+ballong|n|en|A2|ilmapallo|
+tidsmaskin|n|en|B1|aikakone|
+motgift|t|ett|B2|vastamyrkky|
+rundtur|n|en|B1|kiertoajelu, kierros|
+säkerhetsbälte|t|ett|B1|turvavyö|
+städerska|n|en|B1|siivooja|
+rockstjärna|n|en|B1|rokkitähti|
+förödelse|n|en|B2|tuho, hävitys|
+tidslinje|n|en|B2|aikajana|
+hån|t|ett|B2|pilkka|
+hingst|n|en|B2|ori|
+bläckfisk|n|en|B1|mustekala|
+hjärtstillestånd|t|ett|B2|sydänpysähdys|
+strupe|n|en|B2|kurkku, henkitorvi|
+förstasida|n|en|B2|etusivu|
+pappersarbete|t|ett|B2|paperityöt|
+förman|n|en|B2|työnjohtaja|
+husbil|n|en|B1|matkailuauto|
+bortgång|n|en|B2|poismeno, kuolema|
+vanföreställning|n|en|B2|harhaluulo|
+läkarvård|n|en|B2|lääkärinhoito|
+ovän|n|en|B2|vihamies (vara ovänner = olla riidoissa)|
+kärleksliv|t|ett|B2|rakkauselämä|
+handskfack|t|ett|B2|hansikaslokero|
+trollformel|n|en|B2|loitsu|
+passerkort|t|ett|B2|kulkukortti|
+fiol|n|en|B1|viulu|
+hudfärg|n|en|B2|ihonväri|
+razzia|n|en|B2|ratsia|
+mobbare|n|en|B1|kiusaaja|
+tidsresa|n|en|B2|aikamatka|
+nedräkning|n|en|B2|lähtölaskenta|
+ogräs|t|ett|B1|rikkaruoho|
+slagträ|t|ett|B2|maila (pesäpallo)|
+olydnad|n|en|B2|tottelemattomuus|
+arrogans|n|en|B2|ylimielisyys|
+flicknamn|t|ett|B2|tyttönimi|
+korståg|t|ett|B2|ristiretki|
+framsäte|t|ett|B1|etuistuin|
+baksäte|t|ett|B1|takaistuin|
+domstolsbeslut|t|ett|B2|tuomioistuimen päätös|
+vördnad|n|en|B2|kunnioitus|
+fontän|n|en|B2|suihkulähde|
+gravitation|n|en|B2|painovoima|
+spillror|N||B2|rauniot, sirpaleet|
+övervåning|n|en|B1|yläkerta|
+nerför|p||B1|alas (= nedför)|
+lunchrast|n|en|A2|lounastauko|
+utpressa|v|att|B2|kiristää|
+funka|v|att|B1|toimia (ark.)|
+hämnas|v|att|B2|kostaa|
+födas|v|att|A2|syntyä|
+skämmas|v|att|B1|hävetä|
+gottgöra|v|att|B2|hyvittää|
+skjutsa|v|att|B1|kyyditä|
+klandra|v|att|B2|moittia, syyttää|
+befinna sig|v|att|B2|olla, sijaita|
+ducka|v|att|B2|väistää|
+avfyra|v|att|B2|laukaista (ase)|
+smita|v|att|B2|livistää, luikkia|
+svimma|v|att|B1|pyörtyä|
+evakuera|v|att|B2|evakuoida|
+distrahera|v|att|B2|häiritä, viedä huomio|
+spionera|v|att|B2|vakoilla|
+återskapa|v|att|B2|luoda uudelleen|
+smuggla|v|att|B2|salakuljettaa|
+förföra|v|att|B2|vietellä|
+hejda|v|att|B2|pysäyttää, estää|
+åldras|v|att|B2|vanheta|
+invänta|v|att|B2|odottaa (jotakin)|
+improvisera|v|att|B2|improvisoida|
+överreagera|v|att|B2|ylireagoida|
+avboka|v|att|B1|perua (varaus)|
+flirta|v|att|B1|flirttailla|
+namnge|v|att|B2|nimetä|
+tackla|v|att|B2|taklata; selvitä (ongelmasta)|
+förgifta|v|att|B2|myrkyttää|
+vägleda|v|att|B2|opastaa, ohjata|
+utkämpa|v|att|B2|käydä (taistelu, sota)|
+blekna|v|att|B2|haalistua, kalveta|
+paddla|v|att|B1|meloa|
+vissla|v|att|B1|viheltää|
+kapitulera|v|att|B2|antautua|
+infiltrera|v|att|B2|soluttautua|
+desarmera|v|att|B2|purkaa (pommi)|
+plundra|v|att|B2|ryöstää, rosvota|
+dränka|v|att|B2|hukuttaa|
+klura|v|att|B2|miettiä, pohtia (ark.)|
+Frankrike|P||A1|Ranska|
+Tyskland|P||A1|Saksa|
+Spanien|P||A1|Espanja|
+Kanada|P||A2|Kanada|
+Mexiko|P||A2|Meksiko|
+Indien|P||A2|Intia|
+Afrika|P||A1|Afrikka|
+Amerika|P||A1|Amerikka|
+Asien|P||A1|Aasia|
+Australien|P||A2|Australia|
+Sydamerika|P||A2|Etelä-Amerikka|
+Nordamerika|P||A2|Pohjois-Amerikka|
+Mellanöstern|P||B1|Lähi-itä|
+Sydafrika|P||A2|Etelä-Afrikka|
+Irland|P||A2|Irlanti|
+Skottland|P||A2|Skotlanti|
+Schweiz|P||A2|Sveitsi|
+Österrike|P||A2|Itävalta|
+Belgien|P||A2|Belgia|
+Nederländerna|P||A2|Alankomaat|
+Turkiet|P||A2|Turkki|
+Egypten|P||A2|Egypti|
+Brasilien|P||A2|Brasilia|
+Argentina|P||A2|Argentiina|
+Irak|P||B1|Irak|
+Iran|P||B1|Iran|
+Syrien|P||B1|Syyria|
+Afghanistan|P||B1|Afganistan|
+Pakistan|P||B1|Pakistan|
+Ukraina|P||A2|Ukraina|
+Thailand|P||A2|Thaimaa|
+Kuba|P||B1|Kuuba|
+Nordkorea|P||B1|Pohjois-Korea|
+Sydkorea|P||B1|Etelä-Korea|
+Förenta staterna|P||B1|Yhdysvallat (USA)|
+Kalifornien|P||B1|Kalifornia|
+Moskva|P||A2|Moskova|
+Köpenhamn|P||A2|Kööpenhamina|
+Wien|P||A2|Wien|
+Bryssel|P||B1|Bryssel|
+Prag|P||A2|Praha|
+`;
 
 // Kielioppipaketit: teoria (suomeksi), esimerkit, yleisimmät virheet ja harjoitusgeneraattori.
 // area: rakenteet-osion alue edistymismittarissa
@@ -30281,6 +30865,37 @@ VIEWS.settings = main => { _settingsViewR(main); try { const rp = $('#resetplan'
    ${gs.length || themes.length || kel.length ? `<div class="row" style="gap:8px;flex-wrap:wrap"><select id="treset" style="flex:1;min-width:200px">${gs.length ? `<optgroup label="Kielioppi">${gs.map(l => `<option value="g|${esc(l.id)}">${esc(l.title)} · ${LP_NAMES[lpStage(l.id)].toLowerCase()}</option>`).join('')}</optgroup>` : ''}${themes.length ? `<optgroup label="Sanasto: YO-teemat">${themes.map(t => `<option value="v|${esc(t.id)}">${esc(t.name)} · ${themeEntries(t.id).filter(e => state.cards[e.id]).length} korttia</option>`).join('')}</optgroup>` : ''}${kel.length ? `<optgroup label="Sanasto: yleisimmät sanat">${kel.map(id => `<option value="v|${esc(id)}">${esc(topicTitle('v', id))} · ${themeEntries(id).filter(e => state.cards[e.id]).length} korttia</option>`).join('')}</optgroup>` : ''}</select><button class="btn ghost" id="tresetgo">${IC('repeat', 'sm')} Nollaa aihe</button></div>` : '<p class="small muted">Et ole vielä aloittanut yhtään aihetta.</p>'}`;
   host.parentElement.insertBefore(d, host);
   if ($('#tresetgo')) $('#tresetgo').onclick = () => { const [k, id] = $('#treset').value.split('|'); askResetTopic(k, id); }; } catch (err) { console.error(err); } };
+
+/* ===================== Verbit ja apupalkki 30.11.2026: kaikki vahvat ja epäsäännölliset verbit harjoitukseen + taulukko, apupalkki pieneksi kuvakkeeksi ===================== */
+const IRREG_WEAK = ['göra', 'veta', 'ha', 'kunna', 'vilja', 'säga', 'lägga', 'sälja', 'välja', 'sätta', 'heta', 'dölja', 'glädja', 'böra'];
+function irregVerbs() { return LEX.verbs.filter(v => { const p = alts(v.pret)[0] || ''; if (!p || p === '-' || v.sv === 'måste') return false;
+  if (IRREG_WEAK.includes(v.sv)) return true; if (/s$/.test(v.sv)) return !/(ades|des|tes)$/.test(p); return !/(de|te)$/.test(p); }); }
+function irregPres(v) { const sv = v.sv, st = sv.replace(/a$/, ''), p = v.pres; return !(p === st + 'er' || p === st + 'ar' || p === sv + 'r' || p === st + 'r' || /s$/.test(sv)); }
+GEN.strong = function (sk) { const v = pick(irregVerbs()); const fi = esc(String(v.fi).split(/[,;]/)[0]); const ks = ['pret', 'pret', 'sup']; if (irregPres(v)) ks.push('pres'); let k = pick(ks); if (k === 'sup' && ['böra'].includes(v.sv)) k = 'pret';
+  if (k === 'pres') return inItem(sk, `Preesens: <b>${esc(v.sv)}</b> → hon ___ <span class="muted">(${fi})</span>`, [v.pres], cardForms(v));
+  if (k === 'pret') return inItem(sk, `Imperfekti: <b>${esc(v.sv)}</b> → i går ___ <span class="muted">(${fi})</span>`, alts(v.pret), cardForms(v));
+  return inItem(sk, `Supiini: <b>${esc(v.sv)}</b> → jag har ___ <span class="muted">(${fi})</span>`, alts(v.sup), cardForms(v)); };
+(function verbTable() { try { const L = LESSONS.find(l => l.id === 'verb-vahvat'); if (!L) return; const vs = irregVerbs().slice().sort((a, b) => a.sv.localeCompare(b.sv, 'sv'));
+  L.theory += `<p><b>Kaikki verbit:</b> Alla ovat kaikki sovelluksen ${vs.length} vahvaa ja epäsäännöllistä verbiä. Harjoitus kysyy niitä kaikkia: imperfektin, supiinin ja epäsäännöllisen preesensin (esim. <i>gör, vet, kan, vill, är</i>). Mukana ovat myös <i>göra – gjorde</i> -tyyppiset epäsäännölliset 2. ryhmän verbit ja vahvat s-verbit (<i>finnas – fanns – funnits</i>).</p>
+<table class="gt vtab"><tr><th>Infinitiivi</th><th>Preesens</th><th>Imperfekti</th><th>Supiini</th><th>Suomeksi</th></tr>${vs.map(v => `<tr><td><b>${esc(v.sv)}</b></td><td>${esc(v.pres)}</td><td>${esc(v.pret)}</td><td>${esc(v.sup)}</td><td>${esc(v.fi)}</td></tr>`).join('')}</table>`; } catch (err) { console.error(err); } })();
+
+/* Apupalkki: pieni pyöreä kuvake, joka avautuu painettaessa */
+(function () { const st = document.createElement('style');
+  st.textContent = `.hdfab{display:none;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 22px rgba(60,40,30,.16);color:var(--pri);align-items:center;justify-content:center;cursor:pointer;padding:0}
+.hdfab:hover{border-color:var(--pri)}.hdock.min .hdfab{display:flex}.hdock.min .hdbar{display:none}
+.hdx{border:0;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer;padding:4px 6px;border-radius:50%}.hdx:hover{color:var(--ink);background:var(--bg)}
+@media (max-width:820px){.hdfab{width:42px;height:42px}}`; document.head.appendChild(st); })();
+const _helperDockR = helperDock;
+helperDock = function () { const had = !!$('#hdock'); _helperDockR.apply(this, arguments); const d = $('#hdock'); if (!d || had || d.dataset.mini) return; d.dataset.mini = 1;
+  const bar = $('.hdbar', d), q = $('#hdq', d), P = $('#hdpanel', d);
+  const fab = document.createElement('button'); fab.className = 'hdfab'; fab.type = 'button'; fab.title = 'Käännä sana tai tarkista kielioppisääntö'; fab.setAttribute('aria-label', fab.title); fab.innerHTML = IC('globe');
+  d.appendChild(fab); const x = document.createElement('button'); x.className = 'hdx'; x.type = 'button'; x.title = 'Pienennä'; x.setAttribute('aria-label', 'Pienennä'); x.textContent = '×'; bar.appendChild(x);
+  const close = () => { d.classList.add('min'); P.hidden = true; q.value = ''; q.blur(); };
+  d.classList.add('min');
+  fab.onclick = e => { e.stopPropagation(); d.classList.remove('min'); setTimeout(() => q.focus(), 0); };
+  x.onclick = e => { e.stopPropagation(); close(); };
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.addEventListener('click', e => { if (d.contains(e.target) || e.target.closest('#glossbox') || e.target.closest('[data-whyrule]')) return; if (!q.value.trim()) close(); }); };
 
 document.addEventListener('DOMContentLoaded', init);
 
