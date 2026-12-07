@@ -10263,7 +10263,7 @@ team|t|ett|A2|tiimi, joukkue|
 kilo|t|ett|A1|kilo|
 trubbel|t|ett|B2|hankaluudet, harmi (ark.)|
 nonsens|n|en|B2|hölynpöly|
-kokain|n|en|B2|kokaiini|
+kokain|t|ett|B2|kokaiini|
 knark|t|ett|B2|huume(et) (ark.)|
 terapeut|n|en|B1|terapeutti|
 psykopat|n|en|B2|psykopaatti|
@@ -19394,7 +19394,7 @@ function answer(given) {
   else { const g = norm(given), cands = it.answers.map(norm); const f = x => it.nospace ? x.replace(/\s/g, '') : x; ok = cands.some(c => f(c) === f(g));
     if (!ok && g) { const d = Math.min(...cands.map(c => lev(f(c), f(g)))); const L = Math.min(...cands.map(c => c.length)); near = d > 0 && d <= (it.lenient ? (L > 8 ? 2 : L > 4 ? 1 : 0) : (cands[0].length > 6 ? 1 : 0)); if (near && (state.settings.acceptTypos || it.lenient)) ok = true; }
     if (!ok && it.svAns && it.vocabE && g) { const r = svFormsCheck(it, g, cands); if (r) { ok = r.ok; allForms = r.allForms; part = r.part; if (r.diff) diff = r.diff; formsNote = r.note || ''; } }
-    if (it.hinted && ok) { ok = false; part = true; formsNote = 'Kuuntelit ääntämisen ennen kuin vastasit, joten vastaus lasketaan osittain oikeaksi. Sana tulee kohta uudelleen ilman vihjettä.' + (formsNote ? '<br>' + formsNote : ''); }
+    if (it.hinted && ok) { ok = false; part = true; formsNote = 'Kuuntelit ennen vastaamista – osittain oikein.' + (formsNote ? '<br>' + formsNote : ''); }
     if (it.dict || it.type === 'order') diff = wordDiff(it.answers[0], given); }
   pushResult(it, ok, { near, diff, allForms, part, formsNote, hinted: !!it.hinted, frac: ok ? 1 : part ? 0.5 : 0 }, given);
 }
@@ -22467,7 +22467,7 @@ function formsOf(e) { if (!e) return null;
   INFL_CACHE.set(e.id, F); return F; }
 const _cardFormsBase = cardForms;
 cardForms = function (e) {
-  if (e && e.t === 'K' && !/\s/.test(e.sv)) { const L0 = LEX_BY_SV.get(e.sv); if (!(L0 && L0.t !== 'W' && L0.t !== 'K')) { const F = formsOf(e); if (F && F.list.length > 1) return F.list.join(' – ') + ' · ' + (POSNAME[e.pos] || '') + ' · ' + e.cefr + (F.sure ? '' : ' · muodot sääntöön perustuva arvio') + (e.note ? ' · ' + e.note : ''); } }
+  if (e && e.t === 'K' && !/\s/.test(e.sv)) { const L0 = LEX_BY_SV.get(e.sv); if (!(L0 && L0.t !== 'W' && L0.t !== 'K')) { const F = formsOf(e); if (F && F.list.length > 1) return F.list.join(' – ') + ' · ' + (POSNAME[e.pos] || '') + ' · ' + e.cefr + (F.sure ? '' : ' · arvio') + (e.note ? ' · ' + e.note : ''); } }
   return _cardFormsBase(e); };
 /* Sanaston kirjoitusvastaus: perusmuoto + mahdolliset taivutusmuodot. "Kaikki muodot" vain kun kaikki ovat mukana; väärä muoto = osittain oikein. */
 function svFormsCheck(it, g, cands) { const e = entryById(it.vocabE); if (!e) return null; const F = formsOf(e);
@@ -54806,7 +54806,7 @@ const LEXIN = [];
   if (pos === 'n' || pos === 't') e.g = pos === 't' ? 'ett' : 'en'; if (cp) e.comp = true;
   if (ex) { const [a, b] = ex.split('~'); e.ex = a; e.exfi = b || ''; }
   LEXIN.push(e); ENTRY_MAP.set(e.id, e); KELLY_EXTRA.push(e);
-  [sv].concat(f).forEach(x => { x = String(x || '').toLowerCase(); if (!x || x.includes(' ')) return; const a = LEX.forms.get(x); if (!a) LEX.forms.set(x, [e]); else if (!a.some(y => y.fi && y.t !== 'W' && !(y.t === 'K' && !y.lx && x !== String(y.sv).toLowerCase()))) a.push(e); }); }); })();
+  [sv].concat(f).forEach(x => { x = String(x || '').toLowerCase(); if (!x || x.includes(' ')) return; const a = LEX.forms.get(x); if (!a) LEX.forms.set(x, [e]); else if (a.every(y => y.src === 'lexin') || !a.some(y => y.fi && y.t !== 'W' && !(y.t === 'K' && !y.lx && x !== String(y.sv).toLowerCase()))) a.push(e); }); }); })();
 POSNAME.F = 'lyhenne'; POSNAME.P = POSNAME.P || 'erisnimi';
 const _formsOfLx = formsOf;
 formsOf = function (e) { if (e && e.src === 'lexin') { const f = e.lx || []; if (e.comp) return null;
@@ -54832,6 +54832,73 @@ function compoundLookup(w0) { const w = String(w0 || '').toLowerCase(); if (w.le
     if (!pf) { for (const t of ['a', 'e', 'o']) { const x = fiOf(LEX.forms.get(pre + t)); if (x) { pf = x; pre2 = pre + t; break; } } }
     if (!pf) continue; if (!best || head.length > best.head.length) best = { pre2, head, pf, hf }; }
   const r = best ? [{ t: 'W', id: '', sv: w0, fi: `${best.pf} + ${best.hf} (yhdyssana: ${best.pre2} + ${best.head})` }] : null; COMP_CACHE.set(w, r); return r; }
+
+/* ===================== Tarkistuskorjaukset 7.12.2026: Lexinin taivutusmuodot, oikea perusmuoto sanaselityksiin, lyhyemmät palautteet, kuuntelu kaikista muodoista ===================== */
+const isVerbE = e => e && (e.t === 'V' || (e.t === 'K' && e.pos === 'v'));
+const isNounE = e => e && (e.t === 'N' || (e.t === 'K' && (e.pos === 'n' || e.pos === 't' || e.pos === 'N')));
+/* 1) Sanan tunnistus: verbin päätteet (-ade, -ades, -ats …) etsivät ensisijaisesti verbiä, substantiivin päätteet substantiivia (bildades = bilda, ei bild) */
+const VSUF = new Set(['ades', 'ade', 'ats', 'as', 'at', 'ande', 'ende', 'de', 'te', 'dde', 'tt', 'it', 'es', 's']);
+const NSUF = new Set(['arnas', 'ernas', 'ornas', 'arna', 'erna', 'orna', 'ens', 'ets', 'en', 'et', 'na', 'or', 'ar', 'er', 'n', 'e']);
+const verbFirst = r => r.slice().sort((a, b) => (isVerbE(b) ? 1 : 0) - (isVerbE(a) ? 1 : 0));
+const PRON_FORMS = { sitt: 'sin', sina: 'sin', mitt: 'min', mina: 'min', ditt: 'din', dina: 'din', vårt: 'vår', våra: 'vår', ert: 'er', era: 'er', något: 'någon', några: 'någon', inget: 'ingen', inga: 'ingen', annat: 'annan', andra: 'annan', vilket: 'vilken', vilka: 'vilken', allt: 'all', alla: 'all', sådant: 'sådan', sådana: 'sådan', samma: 'samma', varje: 'varje' };
+lookupWord = function (w) { const lw = String(w || '').toLowerCase(); if (!lw) return null; if (LEX.forms.has(lw)) return LEX.forms.get(lw); if (PRON_FORMS[lw] && LEX.forms.has(PRON_FORMS[lw])) return LEX.forms.get(PRON_FORMS[lw]);
+  if (/s$/.test(lw) && lw.length > 4) { const r = LEX.forms.get(lw.slice(0, -1)); if (r && r.some(isVerbE)) return verbFirst(r); }
+  let best = null, bs = -1;
+  SUFFIXES.forEach((suf, i) => { if (lw.length - suf.length < 2 || !lw.endsWith(suf)) return; const st = lw.slice(0, -suf.length);
+    [st, st + 'a', st + 'e', st.replace(/(.)\1$/, '$1'), st + 'el', st + 'er', st + 'en'].forEach((c, j) => { const r = LEX.forms.get(c); if (!r) return;
+      let sc = 200 - i * 3 - j; r.forEach(x => { const sv0 = String(x.sv).toLowerCase(); const fs = [x.sv, x.def, x.pl, x.pld, x.pres, x.pret, x.sup, x.neu].concat(x.lx || []); fs.forEach(f => { f = String(f || '').toLowerCase(); if (f.length < 3 || !lw.startsWith(f)) return; const rem = lw.slice(f.length);
+        const ok = isNounE(x) ? (f === sv0 ? ['s', 'en', 'et', 'n', 't', 'ens', 'ets', 'ns', 'ts'] : ['s', 'na', 'nas', 'a', 'as']).includes(rem) : isVerbE(x) ? ['s', 'es'].includes(rem) && f !== sv0 : (x.t === 'A' || x.pos === 'a') ? ['are', 'ast', 'aste', 'e', 'a', 't', 's'].includes(rem) : false;
+        if (ok) sc = Math.max(sc, 320 + f.length - i * 3 - j); }); }); if (VSUF.has(suf) && r.some(isVerbE)) sc += 60; if (NSUF.has(suf) && r.some(isNounE)) sc += 40; if (r.every(x => x.t === 'W')) sc -= 80;
+      if (sc > bs) { bs = sc; best = VSUF.has(suf) && !NSUF.has(suf) ? verbFirst(r) : r; } }); });
+  return best ? best.slice().sort((a, b) => (a.t === 'W' ? 1 : 0) - (b.t === 'W' ? 1 : 0)) : best; };
+
+/* 2) Taivutusmuodot: kun sovelluksen omassa teemasanastossa ei ole sanaa, muodot otetaan Lexinistä (ei arvata sanan lopun perusteella: tomat ≠ to + mat) */
+const LXI = new Map(); LEXIN.forEach(e => { if (e.comp) return; const k = e.sv.toLowerCase(); if (!LXI.has(k)) LXI.set(k, []); LXI.get(k).push(e); });
+function lexinOf(sv, cls, e) { let c = (LXI.get(String(sv).toLowerCase()) || []).filter(x => cls === 'n' ? (x.pos === 'n' || x.pos === 't') : x.pos === cls); if (!c.length) return null;
+  if (cls === 'n' && e && e.g) { const m = c.filter(x => x.g === e.g); if (!m.length) return null; c = m; } if (c.length === 1 || !e || !e.fi) return c[0];
+  const tk = s => new Set(String(s || '').toLowerCase().split(/[^a-zåäöšž]+/).filter(w => w.length > 2)); const A = tk(e.fi);
+  let best = c[0], bs = -1; c.forEach((x, i) => { let sc = 0; tk(x.fi).forEach(w => { if (A.has(w)) sc += 2; else if ([...A].some(z => z.slice(0, 4) === w.slice(0, 4))) sc += 1; }); sc -= i * 0.1; if (sc > bs) { bs = sc; best = x; } }); return best; }
+function nounPld(sv, g, pl) { if (!pl) return ''; if (/[aeiouyåäö]n$/.test(pl) && g === 'ett' && pl !== sv) return pl + 'a'; if (/r$/.test(pl)) return pl + 'na'; if (pl === sv) return g === 'ett' ? sv + (/[aeiouyåäö]$/.test(sv) ? 'na' : 'en') : (/are$/.test(sv) ? sv.slice(0, -1) + 'na' : sv + 'na'); return pl + 'en'; }
+function lexinForms(e) { const cls = isNounE(e) ? 'n' : isVerbE(e) ? 'v' : (e.t === 'A' || e.pos === 'a') ? 'a' : null; if (!cls) return null; const x = lexinOf(e.sv, cls, e); if (!x || !x.lx || !x.lx.length) return null; const f = x.lx;
+  if (cls === 'n') { const g = x.g || e.g || 'en'; const list = [g + ' ' + e.sv, f[0]]; if (f[1]) list.push(f[1], f[2] || nounPld(e.sv, g, f[1])); return { list, sure: true, lexin: true, g }; }
+  if (cls === 'v') return f.length >= 3 ? { list: [e.sv, f[0], f[1], f[2]], sure: true, lexin: true } : null;
+  return f.length >= 2 ? { list: [e.sv, f[0], f[1]], sure: true, lexin: true } : null; }
+const _formsOfChk = formsOf;
+formsOf = function (e) { if (e && e.t === 'K' && e.src !== 'lexin' && !/\s/.test(e.sv)) { const L0 = LEX_BY_SV.get(e.sv); if (!(L0 && L0.t !== 'W' && L0.t !== 'K')) { const F = lexinForms(e); if (F) return F; } }
+  return _formsOfChk.apply(this, arguments); };
+if (typeof INFL_CACHE !== 'undefined') INFL_CACHE.clear();
+
+/* 3) Kirjoitusvastaus muotoineen: monisanaiset muodot (gifter sig) tunnistetaan oikein; lyhyet palautteet */
+svFormsCheck = function (it, g, cands) { const e = entryById(it.vocabE); if (!e) return null; const F = formsOf(e);
+  const gt = norm(g.replace(/[,;\/–-]+/g, ' ')).replace(/\s+/g, ' ').trim();
+  let c = cands.map(x => norm(x)).find(c => gt === c || gt.startsWith(c + ' '));
+  if (!c) { const c2 = cands.map(x => norm(x).replace(/^(en|ett|att) /, '')).find(x => gt.startsWith(x + ' ')); if (c2) c = c2; }
+  if (!c) return null;
+  const restS = ' ' + gt.slice(c.length).trim().split(' ').filter(w => w && !['en', 'ett', 'att'].includes(w)).join(' ') + ' '; if (!restS.trim()) return null;
+  if (!F || F.list.length < 2) return { ok: true };
+  const want = F.list.slice(1).map(x => norm(x).replace(/^(en|ett) /, '')); let left = restS; const got = [], missing = [];
+  want.forEach(x => { if (left.includes(' ' + x + ' ')) { got.push(x); left = left.replace(' ' + x + ' ', ' '); } else missing.push(x); });
+  const base = norm(c).replace(/^(en|ett|att) /, '').split(' '); const wrong = left.trim().split(' ').filter(w => w && !base.includes(w));
+  if (wrong.length) { if (!F.sure) return { ok: true, note: 'Muodot ovat sääntöön perustuva arvio – tarkista sanakirjasta.' };
+    return { ok: false, part: true, diff: 'Väärin: <span class="dno">' + esc(wrong.join(', ')) + '</span>' }; }
+  if (!missing.length) return { ok: true, allForms: true };
+  return { ok: true, note: `Puuttui: <b>${esc(missing.join(', '))}</b>` }; };
+
+/* 4) Suomenkielisen sanan selitys: yksittäinen sana ennen fraasia (hyvää = god, ei "god jul") */
+const _fiGlossChk = fiGloss;
+fiGloss = function (word, answers) { const w = String(word).toLowerCase(); if (FI_COMMON[w]) return { fi: word, sv: FI_COMMON[w], _common: true };
+  if (answers && answers[0]) { const toks = String(answers[0]).split(/[^A-Za-zÅÄÖåäöÉé]+/).filter(Boolean); const ids = new Set(); toks.forEach(t => (lookupWord(t) || []).forEach(e => { if (e.t !== 'W') ids.add(e.id); }));
+    const svs = new Set(toks.map(t => t.toLowerCase())); const found = fiSearch(word, 20).filter(e => e.t !== 'W'); const hit = found.find(e => ids.has(e.id) || svs.has(String(e.sv).toLowerCase())); if (hit) return hit; }
+  const r = _fiGlossChk(word, answers); if (r && r.t === 'W' && !String(r.fi).toLowerCase().split(/[;,]/).map(s => s.trim()).includes(w)) { const alt = fiSearch(word, 20).find(e => e.t !== 'W'); if (alt) return alt; } return r; };
+
+/* 5) Lyhyempi "Miksi?"-laatikko: sanaston muotolistalle ei sanavertailua */
+const _whyBlockChk = whyBlock;
+whyBlock = function (it, r, given) { if (it && it.svAns && /[,;]|\s\S+\s\S+/.test(String(given || '').trim())) return ''; return _whyBlockChk.apply(this, arguments); };
+
+/* 6) Sanastotehtävien kuuntelu: sanotaan kaikki muodot (en tomat, tomaten, tomater, tomaterna) */
+function allFormsSpeech(e) { const F = formsOf(e); return F && F.list.length > 1 ? F.list.join(', ') : null; }
+const _vocabItemChk = vocabItem;
+vocabItem = function (e, mode) { const it = _vocabItemChk.apply(this, arguments); try { const all = e && allFormsSpeech(e); if (it && all) { const old = it.tts; it.tts = all; if (old && it.prompt) it.prompt = it.prompt.split(`data-say="${esc(old)}"`).join(`data-say="${esc(all)}"`); } } catch (err) { console.error(err); } return it; };
 
 document.addEventListener('DOMContentLoaded', init);
 
