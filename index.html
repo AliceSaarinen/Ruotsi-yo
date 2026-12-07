@@ -54815,7 +54815,7 @@ POSNAME.F = 'lyhenne'; POSNAME.P = POSNAME.P || 'erisnimi';
 const _formsOfLx = formsOf;
 formsOf = function (e) { if (e && e.src === 'lexin') { const f = e.lx || []; if (e.comp) return null;
     if (e.pos === 'v' && f.length >= 3) return { list: [e.sv, f[0], f[1], f[2]], sure: true };
-    if ((e.pos === 'n' || e.pos === 't') && f.length) return { list: [e.g + ' ' + e.sv].concat(f), sure: true };
+    if ((e.pos === 'n' || e.pos === 't') && f.length) { const L = [e.g + ' ' + e.sv].concat(f.slice(0, 3)); if (f.length === 2 && typeof nounPld === 'function') { const d = nounPld(e.sv, e.g, f[1], f[0]); if (d) L.push(d); } return { list: L, sure: true }; }
     if (e.pos === 'a' && f.length >= 2) return { list: [e.sv, f[0], f[1]], sure: true };
     return null; }
   return _formsOfLx.apply(this, arguments); };
@@ -54862,9 +54862,13 @@ function lexinOf(sv, cls, e) { let c = (LXI.get(String(sv).toLowerCase()) || [])
   if (cls === 'n' && e && e.g) { const m = c.filter(x => x.g === e.g); if (!m.length) return null; c = m; } if (c.length === 1 || !e || !e.fi) return c[0];
   const tk = s => new Set(String(s || '').toLowerCase().split(/[^a-zåäöšž]+/).filter(w => w.length > 2)); const A = tk(e.fi);
   let best = c[0], bs = -1; c.forEach((x, i) => { let sc = 0; tk(x.fi).forEach(w => { if (A.has(w)) sc += 2; else if ([...A].some(z => z.slice(0, 4) === w.slice(0, 4))) sc += 1; }); sc -= i * 0.1; if (sc > bs) { bs = sc; best = x; } }); return best; }
-function nounPld(sv, g, pl) { if (!pl) return ''; if (/[aeiouyåäö]n$/.test(pl) && g === 'ett' && pl !== sv) return pl + 'a'; if (/r$/.test(pl)) return pl + 'na'; if (pl === sv) return g === 'ett' ? sv + (/[aeiouyåäö]$/.test(sv) ? 'na' : 'en') : (/are$/.test(sv) ? sv.slice(0, -1) + 'na' : sv + 'na'); return pl + 'en'; }
+function nounPld(sv, g, pl, def) { if (!pl) return ''; if (/män$/.test(pl)) return pl + 'nen';
+  if (g === 'ett') { if (pl === sv && /[aeiouyåäö]$/.test(sv)) return sv + (/e$/.test(sv) ? 'n' : 'na'); if (/ögon$|öron$/.test(pl)) return pl + 'en'; if (pl === sv && def && /t$/.test(def)) return def.slice(0, -1) + 'n'; if (/[aeiouyåäö]n$/.test(pl) && pl !== sv) return pl + 'a'; if (/r$/.test(pl) && pl !== sv) return pl + 'na'; return pl + 'en'; }
+  if (pl === sv && /[aeiouyåäö]$/.test(sv)) return /(ande|ende|are)$/.test(sv) ? sv.slice(0, -1) + (/are$/.test(sv) ? 'na' : 'ena') : sv + 'n';
+  if (/[aeiouyåäö]n$/.test(pl) && pl !== sv) return pl + 'a';
+  if (pl === sv) return /are$/.test(sv) ? sv.slice(0, -1) + 'na' : /er$/.test(sv) ? sv + 'na' : sv + 'en'; if (/r$/.test(pl)) return pl + 'na'; return pl + 'en'; }
 function lexinForms(e) { const cls = isNounE(e) ? 'n' : isVerbE(e) ? 'v' : (e.t === 'A' || e.pos === 'a') ? 'a' : null; if (!cls) return null; const x = lexinOf(e.sv, cls, e); if (!x || !x.lx || !x.lx.length) return null; const f = x.lx;
-  if (cls === 'n') { const g = x.g || e.g || 'en'; const list = [g + ' ' + e.sv, f[0]]; if (f[1]) list.push(f[1], f[2] || nounPld(e.sv, g, f[1])); return { list, sure: true, lexin: true, g }; }
+  if (cls === 'n') { const g = x.g || e.g || 'en'; const list = [g + ' ' + e.sv, f[0]]; if (f[1]) list.push(f[1], f[2] || nounPld(e.sv, g, f[1], f[0])); return { list, sure: true, lexin: true, g }; }
   if (cls === 'v') return f.length >= 3 ? { list: [e.sv, f[0], f[1], f[2]], sure: true, lexin: true } : null;
   return f.length >= 2 ? { list: [e.sv, f[0], f[1]], sure: true, lexin: true } : null; }
 const _formsOfChk = formsOf;
