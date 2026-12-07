@@ -10058,16 +10058,11 @@ härinne|d||B1|täällä sisällä|
 härute|d||B1|täällä ulkona|
 häruppe|d||B1|täällä ylhäällä|
 härnere|d||B1|täällä alhaalla|
-imorse|d||B1|tänä aamuna (i morse)|
-inatt|d||B1|tänä yönä; viime yönä (i natt)|
-längesen|d||B2|kauan sitten (länge sedan)|
-iallafall|d||B1|joka tapauksessa, kuitenkin (i alla fall)|
 utifall|s||B2|siltä varalta että|
 innerst|d||B2|sisimmässä (innerst inne = pohjimmiltaan)|
 allesammans|r||B2|kaikki yhdessä|
 vartenda|r||B2|joka ikinen|
 alltmer|d||B2|yhä enemmän|
-framförallt|d||B1|ennen kaikkea (framför allt)|
 olyckligtvis|d||B2|valitettavasti, ikävä kyllä|
 varsamt|d||B2|varovasti, hellävaraisesti|
 nattetid|d||B2|öisin|
@@ -10077,10 +10072,10 @@ högljutt|d||B2|äänekkäästi|
 spårlöst|d||B2|jäljettömiin|
 inofficiellt|d||B2|epävirallisesti|
 barfota|d||B2|paljain jaloin|
-godnatt|i||A1|hyvää yötä|
-godmorgon|i||A1|hyvää huomenta|
-goddag|i||A1|hyvää päivää|
-godkväll|i||A1|hyvää iltaa|
+god natt|i||A1|hyvää yötä|
+god morgon|i||A1|hyvää huomenta|
+god dag|i||A1|hyvää päivää|
+god kväll|i||A1|hyvää iltaa|
 tjena|i||A2|moi, terve (ark.)|
 jaha|i||A2|ahaa, vai niin|
 tja|i||A2|no, tuota|
@@ -10902,7 +10897,6 @@ const FIX_BANK = [
  ['När jag kom hem, jag åt middag.',['När jag kom hem åt jag middag.'],'Sivulause alussa → päälause alkaa verbillä: … åt jag middag.','sanajärjestys'],
  ['Om du har tid, vi kan träffas.',['Om du har tid kan vi träffas.'],'Sivulause alussa → päälauseessa verbi ennen subjektia.','sanajärjestys'],
  ['Därför jag är trött.',['Därför är jag trött.'],'Därför on adverbi → käänteinen järjestys: Därför är jag …','sanajärjestys'],
- ['Kanske jag kommer i morgon.',['Kanske kommer jag i morgon.','Jag kommer kanske i morgon.'],'Kanske alussa → yleensä V2: Kanske kommer jag … (tai Jag kommer kanske …).','sanajärjestys'],
  ['Jag vet att han kommer inte.',['Jag vet att han inte kommer.'],'Sivulauseessa inte ennen verbiä (BIFF).','sivulause'],
  ['Hon sade att hon hade aldrig varit där.',['Hon sade att hon aldrig hade varit där.'],'Sivulauseessa aldrig ennen finiittiverbiä (BIFF).','sivulause'],
  ['Jag är glad eftersom jag har alltid tid för dig.',['Jag är glad eftersom jag alltid har tid för dig.'],'Sivulauseessa alltid ennen verbiä.','sivulause'],
@@ -11171,7 +11165,7 @@ participle:[
 att:[
  ['Det är roligt ___ resa.',['att','–','för'],'adjektiivin jälkeen att + inf.'],
  ['Jag vill ___ resa till Norge.',['–','att','för att'],'vill + inf. ilman att.'],
- ['Hon slutade ___ röka för två år sedan.',['att','för','–'],'sluta (att) – tässä vaihtoehdoista att.'],
+ ['Hon slutade ___ röka för två år sedan.',['att','för','om'],'sluta (att) + inf. – att voi myös jättää pois.'],
  ['Vi brukar ___ äta lunch kl. 11.',['–','att','för att'],'brukar ilman att.'],
  ['Jag ser fram emot ___ träffa dig.',['att','–','för'],'prepositio + att + inf.'],
  ['Han studerar ___ bli ingenjör.',['för att','att','–'],'tarkoitus → för att.'],
@@ -11234,7 +11228,7 @@ particle:[
  ['pitää huolta, varoa: ___ dig!',['Akta','Ta','Håll'],'akta dig = varo.'],
  ['kokeilla (vaatetta): Får jag ___ byxorna?',['prova','pröva på','försöka'],'prova = sovittaa.'],
  ['riippua: Det ___ vädret.',['beror på','beror av','hänger på'],'bero på.'],
- ['tutustua, kuulla: Jag ___ inte ___ den boken.',['känner ... till','känner ... igen','känner ... på'],'känna till = tietää, tuntea.'],
+ ['tietää, tuntea: Jag ___ inte ___ den boken.',['känner ... till','känner ... igen','känner ... på'],'känna till = tietää, tuntea.'],
  ['valmistautua: Jag ___ inför provet.',['förbereder mig','förbereder','förbereder på'],'förbereda sig.'],
  ['kiinnostua: Jag ___ historia.',['är intresserad av','är intresserad för','är intresserad i'],'intresserad av.'],
  ['tottua: Jag har ___ det kalla vädret.',['vant mig vid','vant mig på','vant av'],'vänja sig vid.'],
@@ -11350,7 +11344,7 @@ prepTime:[
  ['Hon jobbade på ett kafé ___ sommarlovet.',['under','på','om'],'aikana → under.'],
  ['Vi åker till Stockholm ___ maj.',['i','på','om'],'kuukausi → i.'],
  ['Jag tränar ___ tisdagar.',['på','i','om'],'tiistaisin → på tisdagar.'],
- ['___ jul äter vi skinka.',['Till','I','Om'],'jouluksi/jouluna → till jul / på julen / i jul.'],
+ ['___ jul äter vi skinka.',['Till','Sedan','Om'],'jouluksi/jouluna → till jul / på julen / i jul.'],
  ['Vi kom hem ___ midnatt.',['vid','i','på'],'aikoihin → vid.'],
  ['Jag har prov ___ morgon.',['i','på','om'],'huomenna → i morgon.'],
  ['Det hände ___ förra veckan.',['(ei prepositiota)','i','på'],'förra veckan ilman prepositiota: Det hände förra veckan.'],
@@ -11396,7 +11390,7 @@ prepPlace:[
  ['Jag har glömt nyckeln ___ skolan.',['i','till','hos'],'koulussa (rakennuksessa) → i skolan / på skolan.'],
  ['Han är ___ jobbet just nu.',['på','i','till'],'töissä → på jobbet.'],
  ['Vi åker ___ Lappland på sportlovet.',['till','i','på'],'suunta → till.'],
- ['Min farmor bor ___ ett äldreboende.',['på','i','hos'],'laitoksessa → på (ett äldreboende).'],
+ ['Min farmor bor ___ ett äldreboende.',['på','till','hos'],'laitoksessa → på (ett äldreboende).'],
  ['Barnen leker ___ gården.',['på','i','till'],'pihalla → på gården.'],
  ['Tavlan hänger ___ väggen.',['på','i','vid'],'seinällä → på väggen.'],
  ['Jag hittade plånboken ___ soffan.',['under','mellan','genom'],'sohvan alta → under soffan.'],
@@ -11404,7 +11398,7 @@ prepPlace:[
  ['Planet flyger ___ molnen.',['över','under','genom'],'yllä → över.'],
  ['Vi satt ___ en stor ek.',['under','på','genom'],'alla → under.'],
  ['Huset ligger ___ sjön.',['vid','på','genom'],'järven rannalla → vid sjön.'],
- ['Vi bodde ___ ett hotell i centrum.',['på','i','vid'],'hotellissa → på hotell.'],
+ ['Vi bodde ___ ett hotell i centrum.',['på','till','vid'],'hotellissa → på hotell.'],
  ['Jag köpte jackan ___ nätet.',['på','i','från'],'netissä → på nätet.'],
  ['Hon kör ___ arbetet varje dag.',['till','på','i'],'suunta → till.'],
  ['De kommer ___ Sverige.',['från','av','ur'],'mistä → från.'],
@@ -11464,7 +11458,7 @@ detfinns:[
  ['___ ingen mjölk kvar.',['Det finns','Det är','Den finns'],'det finns ingen ...'],
  ['Var är mina skor? Jag hittar inte ___.',['dem','de','den'],'objekti monikko → dem.'],
  ['___ viktigt att sova bra.',['Det är','Det finns','Den är'],'det är + adj.'],
- ['Hur många elever ___ i klassen?',['finns det','är det','har det'],'kysymys → finns det.'],
+ ['Hur många elever ___ i klassen?',['finns det','finns de','har det'],'kysymys → finns det.'],
  ['Vem är det? – ___ min syster.',['Det är','Hon finns','Den är'],'esittely → det är.'],
  ['Ser du den röda bilen? ___ är min.',['Den','Det','De'],'bilen → den.'],
  ['___ ett nytt kafé på hörnet.',['Det finns','Det är','Det har'],'olemassaolo → det finns.'],
@@ -11478,7 +11472,7 @@ detfinns:[
  ['___ inga lediga platser.',['Det finns','Det är','Det har'],'ei ole olemassa → det finns inga.'],
  ['___ du några syskon?',['Har','Finns','Är'],'onko sinulla → har du.'],
  ['___ det långt till stationen?',['Är','Finns','Har'],'onko pitkä matka → är det långt.'],
- ['Hur många invånare ___ i Vasa?',['finns det','är det','har det'],'kuinka monta asukasta → finns det (myös bor det).'],
+ ['Hur många invånare ___ i Vasa?',['finns det','finns de','har det'],'kuinka monta asukasta → finns det (myös bor det).'],
  ['___ hände något konstigt i går.',['Det','Där','Den'],'tapahtui jotain → det hände.'],
  ['___ ligger en bok på bordet.',['Det','Den','Där finns'],'muodollinen subjekti → det ligger.'],
  ['Är det din väska? – Ja, ___ är min.',['den','det','de'],'väska (en) → den.'],
@@ -11636,7 +11630,7 @@ const REFL_PRES = {jag:'',du:'',han:'',hon:'',vi:'',ni:'',de:'',man:''};
 const ADV_PAIRS = [['Han kör','snabb'],['Han kör','långsam'],['Hon pratar','tyst'],['Hon pratar','lugn'],['Hon sjunger','vacker'],['De arbetar','flitig'],['Skriv','tydlig'],['Vi lever','hälsosam'],['Barnen leker','glad'],['Han svarade','ärlig'],['Hon förklarade','tydlig'],['Vi gick','långsam']];
 
 // Genetiiviaineisto
-const GEN_OWNERS = [['Anna','Annan'],['Erik','Erikin'],['Lisa','Lisan'],['Jonas','Jonaksen'],['mamma','äidin'],['pappa','isän'],['Finland','Suomen'],['Sverige','Ruotsin'],['Max','Maxin'],['Sara','Saran']];
+const GEN_OWNERS = [['Anna','Annan'],['Erik','Erikin'],['Lisa','Lisan'],['Jonas','Jonaksen'],['mamma','äidin'],['pappa','isän'],['Max','Maxin'],['Sara','Saran'],['Elias','Eliaksen'],['farmor','isoäidin']];
 
 // Luku- ja kuuntelutekstit (alkuperäisiä harjoitustekstejä, B1-taso). Kysymykset YO-tyyliin.
 const TEXTS = [
@@ -14374,11 +14368,11 @@ const CLOZE = [
 `I måndags [började|börjar|började att#Menneestä päivästä kerrotaan imperfektillä: började.] jag mitt nya sommarjobb på ett bageri. Klockan sex på morgonen [stod jag|jag stod|stod#Ajanilmaus alussa → käänteinen sanajärjestys (V2): verbi ennen subjektia.] redan utanför dörren.
 Chefen visade mig hur man [bakar|baka|bakade#”hur man” + preesens: man bakar.] kanelbullar. Det var svårare än jag [trodde|tror|tänkte#tro = luulla, uskoa; tänka = ajatella, aikoa.].
 Vi jobbade [i|på|vid#Ajanjaksosta (kuinka kauan) käytetään i: i åtta timmar.] åtta timmar, och efter jobbet var jag väldigt [trött|trötta|tröttat#Predikatiivi viittaa yhteen henkilöön (jag): perusmuoto trött.].
-Jag tror att jag [kommer att trivas|trivas kommer att|kommer trivas att#Tulevaisuus: kommer att + infinitiivi; sivulauseessa subjekti ennen verbiä.] där, eftersom kollegerna [är|var|vara#Yleinen totuus nyt → preesens: är.] så snälla.`},
+Jag tror att jag [kommer att trivas|trivas kommer att|kommer trivas att#Tulevaisuus: kommer att + infinitiivi; sivulauseessa subjekti ennen verbiä.] där, eftersom kollegerna [är|varit|vara#Yleinen totuus nyt → preesens: är.] så snälla.`},
 {id:'c2', title:'Ett mejl till värdfamiljen', focus:'pronominit, adjektiivit, BIFF', text:
 `Hej Andersson!
 Tack för att jag fick bo hos [er|ni|era#Objektimuoto: hos er (teidän luonanne).] i två veckor. Det var den [bästa|bra|bättre#Superlatiivi määräisessä muodossa: den bästa.] resan i mitt liv.
-Jag saknar redan [ert|er|era#ett hus → ert hus (neutri).] stora hus och er söta katt. Jag har visat bilderna för [mina|min|mitt#vänner on monikko → mina vänner.] vänner, och de tycker att Sverige verkar [fantastiskt|fantastisk|fantastiska#Verbin verkar jälkeen det-subjektin kanssa käytetään t-muotoa: det verkar fantastiskt.].
+Jag saknar redan [ert|er|era#ett hus → ert hus (neutri).] stora hus och er söta katt. Jag har visat bilderna för [mina|min|mitt#vänner on monikko → mina vänner.] vänner, och de tycker att Sverige verkar [fantastiskt|fantastisk|fantastiska#Maiden nimet ovat ett-sanoja → t-muoto: Sverige verkar fantastiskt.].
 Jag hoppas att ni [inte har glömt|har inte glömt|har glömt inte#BIFF: sivulauseessa inte ennen finiittiverbiä.] mig! Nästa sommar vill jag gärna att ni [kommer|komma|kom#att-sivulause: subjekti + preesens.] till Finland.
 Många hälsningar, Venla`},
 {id:'c3', title:'Klimatet och vi', focus:'sidesanat, passiivi, vertailu', text:
@@ -14387,14 +14381,14 @@ Många unga är oroliga, [eftersom|därför|men#eftersom = koska (sivulause); d�
 Tåget är ofta [långsammare|långsamare|mer långsam#långsam → långsammare (m kahdentuu).] än flyget, men det är mycket [bättre|bra|bäst#bra → bättre → bäst.] för miljön.
 Alla kan göra något, [även om|eftersom|så att#även om = vaikka (myönnytys).] en enskild människa inte kan rädda hela världen.`},
 {id:'c4', title:'En resa till Stockholm', focus:'prepositiot, paikan adverbit', text:
-`I somras åkte vi [till|i|på#Suunta paikkaan: till Stockholm.] Stockholm med båten. Vi bodde [på|i|vid#Hotellissa = på hotell.] ett hotell nära Gamla stan.
+`I somras åkte vi [till|i|på#Suunta paikkaan: till Stockholm.] Stockholm med båten. Vi bodde [på|till|vid#Hotellissa = på hotell.] ett hotell nära Gamla stan.
 Första dagen gick vi [ut|ute|utan#Suunta (minne?) → ut; olotila (missä?) → ute.] och tittade på stan. Min lillebror ville hellre vara [hemma|hem|hemmet#Olotila (missä?) → hemma; suunta (minne?) → hem.] och spela, men han följde ändå med. Vi åt lunch [på|i|hos#Ravintolassa = på en restaurang.] en liten restaurang och sedan besökte vi Vasamuseet.
 På kvällen var vi trötta och stannade [kvar|bort|av#stanna kvar = jäädä paikalleen.] på hotellet.
-[På|I|Om#Viikonpäivänä = på: på lördag.] lördag åkte vi [hem|hemma|hemåt till#Suunta kotiin → hem.] igen. Resan tog sexton timmar, men det var värt det.`},
+[På|I|Om#Menneessä kertomuksessa viikonpäivä määräisenä: på lördagen.] lördagen åkte vi [hem|hemma|hemåt till#Suunta kotiin → hem.] igen. Resan tog sexton timmar, men det var värt det.`},
 {id:'c5', title:'Mobilen i skolan', focus:'modaaliverbit, infinitiivi, att', text:
 `I vår skola [får|måste|kan#få = saada (lupa): man får inte …] man inte använda mobilen under lektionerna. Läraren säger att vi [ska|skall att|måste att#Modaaliverbin jälkeen infinitiivi ilman att-sanaa.] lägga den i en låda.
 Jag tycker att det är svårt [att|för|till#Adjektiivin jälkeen: det är svårt att + infinitiivi.] låta bli att titta på mobilen. Men jag har märkt att jag [kan|kunna|kunde att#Preesens: jag kan + infinitiivi.] koncentrera mig bättre utan den.
-Min kompis [vill|vilja|ville att#vill + infinitiivi ilman att.] att skolan ska ändra regeln. Hon menar att vi borde [få|få att|att få#borde + infinitiivi.] använda mobilen på rasterna.
+Min kompis [vill|vilja|velat#Preesens vill; tässä att aloittaa sivulauseen: vill att skolan ska …] att skolan ska ändra regeln. Hon menar att vi borde [få|få att|att få#borde + infinitiivi.] använda mobilen på rasterna.
 Jag håller [med|om|på#hålla med = olla samaa mieltä.] henne, men jag förstår också lärarna.`},
 {id:'c6', title:'Min familj', focus:'substantiivien taivutus, possessiivit, sin/hans', text:
 `Jag bor med min mamma, min pappa och mina två [systrar|systerar|systrarna#en syster → två systrar.]. Vi har också en hund, och [hundens|hunden|hundets#Genetiivi: hundens namn (en hund → hunden → hundens).] namn är Bamse.
@@ -14414,7 +14408,7 @@ Jag talar finska, svenska och engelska. [Om|Ifall att|När om#om = jos.] ni vill
 Jag ser fram [emot|mot|på#se fram emot = odottaa innolla.] att höra från er.
 Med vänliga [hälsningar|hälsning|hälsningarna#Vakiofraasi: Med vänliga hälsningar.], Aleksi`},
 {id:'c9', title:'Midsommar på landet', focus:'perfekti, imperfekti, aikaprepositiot', text:
-`Jag [har firat|firade|har firar#Kokemus elämän aikana (aikaa ei mainita) → perfekti.] midsommar på landet nästan varje år. I fjol [åkte|har åkt|åker#Tarkka aika (i fjol) → imperfekti.] vi till min farmors stuga i Kimito.
+`Jag [har firat|har firade|har firar#Kokemus elämän aikana (aikaa ei mainita) → perfekti.] midsommar på landet nästan varje år. I fjol [åkte|har åkt|åker#Tarkka aika (i fjol) → imperfekti.] vi till min farmors stuga i Kimito.
 Vi kom fram [på|i|om#på fredagskvällen = perjantai-iltana.] fredagskvällen. Farmor hade [bakat|bakade|baka#Pluskvamperfekti: hade + supiini.] jordgubbstårta, och vi åt ute på verandan.
 Klockan elva tände vi kokkon vid stranden. Det var ljust hela natten, så ingen [ville|vill|velat#Menneessä ajassa: ville.] gå och lägga sig.
 Jag har inte varit där [sedan|för|om#sedan = jälkeen, lähtien (sedan midsommar).] midsommar, men jag ska åka dit igen [om|på|för#om + aikamäärä = kuluttua (om två veckor).] två veckor.`},
@@ -14431,9 +14425,9 @@ Biblioteket är öppet till klockan nio på kvällen, vilket är [bra|bäst|bät
 Byggnaden [ritades|ritade|ritats#Passiivin imperfekti: ritades (piirrettiin).] av en känd arkitekt, och den har fått pris för sin moderna design.`},
 {id:'c12', title:'Att lära sig ett nytt språk', focus:'infinitiivi, refleksiiviverbit, partikkeliverbit', text:
 `När man ska lära [sig|själv|sin#Refleksiiviverbi: lära sig.] ett nytt språk är det viktigt att inte ge [upp|av|ut#ge upp = luovuttaa.] för snabbt.
-Själv [började jag|jag började|började#Ajanilmaus (sivulause) alussa → käänteinen järjestys.] lära mig svenska i sjunde klass. I början tyckte jag att det var tråkigt, men sedan upptäckte jag svenska tv-serier.
+Själv [började jag|jag började|började#Lause alkaa sanalla själv → käänteinen järjestys (V2).] lära mig svenska i sjunde klass. I början tyckte jag att det var tråkigt, men sedan upptäckte jag svenska tv-serier.
 Nu brukar jag [titta|tittar|att titta#bruka + infinitiivi ilman att.] på en serie varje kväll. Jag skriver upp nya ord och försöker [komma ihåg|komma håg|minns#komma ihåg = muistaa.] dem.
-Det bästa sättet att lära sig är [att prata|prata|pratar#Subjektina/predikatiivina infinitiivi + att.] med andra. Jag har [skaffat mig|skaffat mej till|skaffat#skaffa sig = hankkia itselleen.] en svensk brevvän, och vi skriver till varandra varje vecka.
+Det bästa sättet att lära sig är [att prata|prata|pratar#Subjektina/predikatiivina infinitiivi + att.] med andra. Jag har [skaffat mig|skaffat mej till|skaffat sig#skaffa sig = hankkia itselleen.] en svensk brevvän, och vi skriver till varandra varje vecka.
 Jag känner [mig|mej själv|sig#Refleksiivi jag → mig: känner mig säkrare.] mycket säkrare nu.`}
 ];
 // Lisää aukkotekstejä (YO-kokeen rakenneosio): [oikea|väärä|väärä#selitys]
@@ -14465,12 +14459,12 @@ Rektorn hade gett eleverna lov att delta, [eftersom|därför|trots#eftersom = ko
 Experterna rekommenderar att man lägger undan telefonen minst en timme innan man [somnar|somna|somnat#Sivulauseessa preesens: innan man somnar.]. [Ingen|Inget|Inga#Yksikön en-sanaa vastaava pronomini: ingen (kukaan ei).] behöver vara nåbar dygnet runt.`},
 {id:'c19', title:'Sommarjobb på Åland', focus:'prepositiot (paikka/aika), genetiivi', text:
 `Förra sommaren jobbade jag [på|i|vid#Saarissa käytetään på: på Åland.] Åland. Jag bodde hos min [kusins|kusinens|kusin#Genetiivi: min kusins familj (omistaja + s).] familj i Mariehamn.
-Jag arbetade [på|i|hos#Työpaikka laitoksena: på ett hotell.] ett hotell nära hamnen. [På|I|Om#Vuorokaudenaika toistuvasti: på morgnarna.] morgnarna serverade jag frukost, och på eftermiddagarna städade jag rummen.
+Jag arbetade [på|till|hos#Työpaikka laitoksena: på ett hotell.] ett hotell nära hamnen. [På|I|Om#Vuorokaudenaika toistuvasti: på morgnarna.] morgnarna serverade jag frukost, och på eftermiddagarna städade jag rummen.
 Det bästa var att jag fick prata svenska [hela|alla|helt#hela dagen = koko päivän.] dagen. Jag ska åka tillbaka dit [om|på|för#om = (ajan) päästä tulevaisuudessa: om ett år; för … sedan = sitten.] ett år.`},
 {id:'c20', title:'En recension av en bok', focus:'adjektiivin taivutus, superlatiivi, relatiivilause', text:
 `Jag har just läst en [spännande|spännandet|spännandena#-ande-partisiippi ei taivu: en spännande bok.] bok som heter "Den sista sommaren". Den handlar om en flicka [som|vilken|vem#Relatiivipronomini henkilöstä: som.] flyttar från Stockholm till en liten ö.
 Huvudpersonen är [trovärdig|trovärdigt|trovärdiga#Predikatiivi viittaa en-sanaan huvudpersonen → perusmuoto.], och språket är enkelt men vackert. Det [mest gripande|mest gripandet|gripandeste#Pitkien adjektiivien superlatiivi: mest + perusmuoto.] kapitlet är när hon tar farväl av sin mormor.
-Boken är en av de [bästa|bäst|bästen#De/en av de + superlatiivin määräinen muoto: de bästa.] böcker jag har läst i år, och jag rekommenderar den [till|på|åt#rekommendera något till någon = suositella jollekulle.] alla som gillar berättelser om vänskap.`},
+Boken är en av de [bästa|bäst|bästen#De/en av de + superlatiivin määräinen muoto: de bästa.] böcker jag har läst i år, och jag rekommenderar den [till|på|av#rekommendera något till någon = suositella jollekulle (suomenruotsissa myös åt).] alla som gillar berättelser om vänskap.`},
 {id:'c21', title:'Mejl: bokning av tågbiljett', focus:'konditionaali, kohteliaisuus, kysymyslauseet', text:
 `Hej!
 Jag [skulle vilja|ska vilja|skulle vill#Kohtelias toive: skulle vilja + infinitiivi.] boka två tågbiljetter från Stockholm till Göteborg den 14 juni.
@@ -14486,7 +14480,7 @@ Själv tycker jag att det är viktigt [att få|få|att få att#Adjektiivin jälk
 {id:'c23', title:'Familjen som flyttade till landet', focus:'paikan adverbit, partikkeliverbit', text:
 `För två år sedan flyttade familjen Nyberg från Helsingfors [ut|ute|utan#Liike ulos/maalle: flytta ut på landet.] på landet. Pappan jobbar [hemma|hem|hemåt#Paikassa oleminen: hemma (kotona).] tre dagar i veckan.
 Barnen tyckte först att det var tråkigt, men nu [trivs de|de trivs|trivas de#Nu alussa → V2; s-verbi trivas → preesens trivs.] bra. De har skaffat höns och [tar hand om|tar om hand|tar hand#Partikkeliverbi: ta hand om (pitää huolta).] dem varje morgon.
-"Vi [ångrar oss|ångrar|ångra oss#Refleksiivinen verbi: ångra sig → vi ångrar oss.] inte alls", säger mamman. "Här kan barnen springa [ut|ute|uti#Liike: springa ut (juosta ulos).] och leka i skogen när de vill."`},
+"Vi [ångrar oss|ångrar sig|ångra oss#Refleksiivinen verbi: ångra sig → vi ångrar oss.] inte alls", säger mamman. "Här kan barnen springa [ut|ute|uti#Liike: springa ut (juosta ulos).] och leka i skogen när de vill."`},
 {id:'c24', title:'Teknik: när mobilen tar över', focus:'passiivi, s-verbit, adverbit', text:
 `Mobiltelefonen [används|använder|användas#Passiivi preesens: används (käytetään).] i dag till nästan allt: för att betala, studera och umgås. Många unga säger att de [känner sig|känner|känna sig#Refleksiivinen: känna sig (tuntea itsensä).] stressade om de glömmer telefonen hemma.
 Forskare [har länge|länge har|har lång#Adverbi länge (kauan); perfektissä adverbi har-verbin jälkeen.] varnat för att skärmarna påverkar koncentrationen. Samtidigt [hoppas|hoppar|hoppa#s-verbi hoppas = toivoa (hoppa = hypätä).] många att tekniken ska göra skolan mer jämlik.
@@ -14531,7 +14525,7 @@ Därför föreslår jag att mobilerna samlas in i början av lektionen, [men|så
 De flesta kom från Storbritannien, [men|eller|så#Vastakohta: men.] även antalet asiatiska turister har ökat kraftigt. [Regionens|Regionen|Regionens den#Genetiivi: regionens hotell (alueen hotellit).] hotell är fullbokade ända till mars.
 Samtidigt oroar sig många för [miljön|miljö|miljöns#Määräinen muoto yleisestä käsitteestä: oroa sig för miljön.]. Flygresorna ger stora utsläpp, och naturen slits när fler och fler [besöker|besöka|besökt#Sivulauseessa preesens: när fler besöker.] samma platser.`},
 {id:'c33', title:'Ett sms till en vän', focus:'arkikieli, futuuri, kysymykset', text:
-`Hej! [Ska vi|Vi ska|Ska#Kysymys/ehdotus: verbi ensin (Ska vi …?).] ses i morgon efter skolan? Jag [tänkte|tänker|tycker#tänkte = ajattelin (aikomus menneessä muodossa, kohtelias ehdotus).] att vi kunde gå till det nya kaféet vid torget.
+`Hej! [Ska vi|Vi ska|Ska#Kysymys/ehdotus: verbi ensin (Ska vi …?).] ses i morgon efter skolan? Jag [tänkte|tänker på|tycker#tänkte = ajattelin (aikomus menneessä muodossa, kohtelias ehdotus).] att vi kunde gå till det nya kaféet vid torget.
 Jag [kommer att|ska att|kommer#kommer att + infinitiivi = tulee (tapahtumaan).] vara lite sen, för jag har ett matteprov som slutar halv tre. Är det okej [för|åt|till#okej för dig = sopiiko sinulle.] dig?
 Säg till [om|ifall att|vad#om = jos.] du hellre vill göra något annat!`},
 {id:'c34', title:'Berättelse: vilse i Stockholm', focus:'preteriti (vahvat verbit), V2', text:
@@ -14539,7 +14533,7 @@ Säg till [om|ifall att|vad#om = jos.] du hellre vill göra något annat!`},
 Först [blev jag|jag blev|blev#Först alussa → V2: blev jag.] nervös, eftersom mobilen var urladdad. Sedan [frågade jag|jag frågade|frågade#Sedan alussa → V2.] en äldre kvinna om vägen.
 Hon [skrev|skrivde|skrivit#Vahva verbi skriva – skrev.] upp vägbeskrivningen på en lapp och gav mig till och med en bulle. Det [var|vart|varit#Preteriti: var.] den vänligaste människan jag har träffat.`},
 {id:'c35', title:'Insändare: mer svenska i skolan', focus:'perustelut, sidesanat, att-sats', text:
-`Jag läser svenska som andra inhemska språk och vill [försvara|försvarar|att försvara#vill + infinitiivi ilman att.] ämnet. Många säger att svenska är onödigt, [men|eftersom|därför#Vastakohta: men.] jag håller inte med.
+`Jag läser svenska i gymnasiet och vill [försvara|försvarar|att försvara#vill + infinitiivi ilman att.] ämnet. Många säger att svenska är onödigt, [men|eftersom|därför#Vastakohta: men.] jag håller inte med.
 För det första [behövs|behöver|behövas#Passiivi/deponentti: behövs = tarvitaan.] svenska i många yrken, till exempel inom vården. För det andra öppnar språket dörren [till|för|på#öppna dörren till = avata ovi johonkin.] hela Norden.
 Själv har jag märkt att jag förstår [både|varken|antingen#både … och.] svenska och norska filmer bättre nu. Därför hoppas jag att fler [väljer|väljar|valde#välja → preesens väljer (epäsäännöllinen).] att läsa svenska på högre nivå.`},
 {id:'c36', title:'Info: bibliotekets nya öppettider', focus:'aika, prepositiot, passiivi', text:
@@ -14589,7 +14583,7 @@ De första trettio kilometerna kände jag [mig|mej|sig#Refleksiivi 1. persoona �
 Det var publiken som räddade mig. Folk ropade mitt namn, [fast|eftersom|så#Vaikka → fast.] de inte kände mig. Till slut [kom jag|jag kom|kom#Till slut alussa → V2.] i mål efter fyra timmar och tolv minuter.
 Nu [vilar jag|jag vilar|vila jag#Nu alussa → V2.] några dagar, men jag har redan anmält mig till nästa lopp!`},
 {id:'c45', title:'Faktatext: varför sover tonåringar länge?', focus:'sidesanat, passiivi, att-sats', text:
-`Många föräldrar tror att tonåringar är lata [när|om|fast#Kun → när.] de sover länge på morgonen. Men forskningen visar [att|om|som#Että → att.] det finns en biologisk förklaring.
+`Många föräldrar tror att tonåringar är lata [när|så|fast#Kun → när.] de sover länge på morgonen. Men forskningen visar [att|om|som#Että → att.] det finns en biologisk förklaring.
 Under puberteten [förskjuts|förskjuter|förskjutit#Passiivi: rytmi siirtyy → förskjuts.] dygnsrytmen, så att man blir trött senare på kvällen. Därför [har många unga|många unga har|har unga många#Därför alussa → V2.] svårt att somna före midnatt.
 Om skolan börjar tidigt, [får eleverna|eleverna får|får elever#Sivulause alussa → päälause alkaa verbillä.] för lite sömn. Några skolor har därför [flyttat|flyttade|flytta#har + supiini → flyttat.] skolstarten till klockan nio.`},
 {id:'c46', title:'Sms-tråd: planer för helgen', focus:'puhekieli, futuuri, kysymykset', text:
@@ -14598,7 +14592,7 @@ Noah: Inget speciellt. Varför [frågar du|du frågar|frågar#Kysymyssana + verb
 Ella: Jag och Sara [tänker|tycker|tror#Aiomme → tänker.] åka till Helsingfors och gå på Ateneum. Vill du [följa|att följa|följer#vill + infinitiivi ilman att.] med?
 Noah: Gärna! När går tåget?
 Ella: Klockan tio. Vi kan [ses|se|ser#Nähdään (toisemme) → ses.] på stationen kvart i tio.
-Noah: Perfekt. Glöm inte [att|–|för att#glömma att + infinitiivi.] ta med studiekortet, då får vi rabatt!`},
+Noah: Perfekt. Glöm inte [att|om|för att#glömma att + infinitiivi.] ta med studiekortet, då får vi rabatt!`},
 {id:'c47', title:'Nyhet: ny simhall i Jakobstad', focus:'passiivi, luvut, prepositiot', text:
 `Den nya simhallen i Jakobstad [öppnades|öppnade|öppnas#Mennyt passiivi → öppnades.] i går. Bygget tog två år och kostade nästan tjugo miljoner euro.
 I simhallen [finns det|det finns|är det#I simhallen alussa → V2.] en 50-metersbassäng, en barnpool och tre bastur. Enligt kommunen [väntas|väntar|väntat#Passiivi: odotetaan → väntas.] ungefär 200 000 besökare per år.
@@ -14663,7 +14657,7 @@ Under sommaren är det ofta brandvarning. Då [är det|det är|finns det#Då alu
 {id:'c58', title:'Instruktion: så ansöker du om sommarjobb', focus:'imperatiivi, järjestys, att-infinitiivi', text:
 `Vill du ha ett sommarjobb? Här är några tips.
 [Börja|Börjar|Början#Käsky → imperatiivi: Börja.] söka i god tid – många arbetsgivare väljer sina sommarjobbare redan i februari.
-Skriv en kort ansökan där du berättar varför du [passar|passa|passade#Preesens: passar.] för jobbet. Glöm inte [att|–|för att#glömma att + infinitiivi.] nämna tidigare erfarenheter, till exempel frivilligarbete.
+Skriv en kort ansökan där du berättar varför du [passar|passa|passade#Preesens: passar.] för jobbet. Glöm inte [att|om|för att#glömma att + infinitiivi.] nämna tidigare erfarenheter, till exempel frivilligarbete.
 Om du blir kallad till intervju, [förbered|förbereder|förberedd#Käsky → förbered (dig).] dig genom att läsa om företaget. Kom i tid och [var|är|vara#Imperatiivi verbistä vara → var.] dig själv.
 Lycka till med [sökandet|sökande|söka#Määräinen muoto: sökandet (hakeminen).]!`},
 {id:'c59', title:'Recension: en ny tv-serie', focus:'adjektiivit, partisiipit, vertailu', text:
@@ -14675,7 +14669,7 @@ Tyvärr är handlingen lite [förutsägbar|förutsägbart|förutsägbara#handlin
 `Bästa beslutsfattare,
 Jag har läst i tidningen att busslinje 7 [ska|kommer|tänker#Päätetty suunnitelma → ska läggas ner.] läggas ner från och med januari. Jag vill protestera mot beslutet.
 Många äldre i vårt område [har inte|inte har|har inga#Päälause → verbi + inte.] bil, och bussen är deras enda sätt att ta sig till hälsocentralen. Även skolelever [är beroende|beror|är beroendet#vara beroende av = olla riippuvainen.] av linjen.
-Jag förstår att kommunen måste spara pengar, men jag undrar om man [inte kunde|kunde inte|inte kan#Sivulause (om) → inte ennen verbiä; kohtelias konditionaali → kunde.] minska antalet turer i stället.
+Jag förstår att kommunen måste spara pengar, men jag undrar om man [inte kunde|kunde inte|inte kunna#Sivulause (om) → inte ennen verbiä; kohtelias konditionaali → kunde.] minska antalet turer i stället.
 Jag [skulle vara|ska vara|vore skulle#Kohtelias → skulle vara tacksam.] tacksam om ni ville ompröva beslutet.
 Med vänlig hälsning
 Leena Mäkelä`},
@@ -14711,7 +14705,7 @@ Fler studieplatser ska [skapas|skapa|skapar#Passiivin infinitiivi → skapas.] r
 `Hej alla!
 Jag har ett förslag till vår klassresa i maj. Vad [skulle ni tycka|ni skulle tycka|skulle tycka ni#Kohtelias kysymys → Vad skulle ni tycka om …] om att åka till Stockholm i stället för till Tallinn?
 I Stockholm [kunde vi|vi kunde|kunde#Paikanmääre alussa → V2.] besöka Vasamuseet och Gröna Lund. Resan [skulle|vore|kommer#Konditionaali → skulle kosta.] kosta ungefär lika mycket, eftersom vi kan åka med nattbåten.
-Jag har redan frågat vår lärare, och hon tyckte att det [var|är|varit#Sivulause menneessä → var.] en bra idé.
+Jag har redan frågat vår lärare, och hon tyckte att det [var|vara|varit#Sivulause menneessä → var.] en bra idé.
 Skriv i chatten [om|att|när#jos / -ko → om.] ni håller med, så kan vi rösta på fredag!
 Hälsningar
 Aleksi`},
@@ -14898,7 +14892,7 @@ Vad ska jag göra nu? Måste jag betala för en ny bok, eller kan jag köpa samm
 Med vänliga hälsningar
 Joona Lahtinen`,
 l1:`Borde skoldagen börja senare?
-Jag tycker att skoldagen borde börja klockan halv tio. För det första visar forskning att tonåringar har en annan dygnsrytm än vuxna. Vi somnar senare och behöver sova längre på morgonen. När lektionen börjar åtta är många så trötta att de inte lär sig något.
+Jag tycker att skoldagen borde börja klockan halv tio. För det första visar forskning att tonåringar har en annan dygnsrytm än vuxna. Vi somnar senare och behöver sova längre på morgonen. När lektionen börjar klockan åtta är många så trötta att de inte lär sig något.
 För det andra skulle en senare start minska stressen. Man skulle hinna äta frukost i lugn och ro och komma till skolan utvilad.
 Å andra sidan skulle skoldagen sluta senare, vilket kan göra det svårare att hinna med hobbyer och jobb. Men jag tror att fördelarna är större, eftersom pigga elever får bättre resultat.
 Därför hoppas jag att vår skola åtminstone prövar en senare start under en period.
@@ -14931,7 +14925,7 @@ Den resan lärde mig att de bästa upplevelserna ofta är de som man inte planer
 l7:`Mellanår efter gymnasiet?
 Allt fler funderar på att ta ett mellanår efter studenten, och det gör jag också.
 Ett mellanår har många fördelar. Man kan jobba och spara pengar, resa eller prova på ett yrke innan man bestämmer sig för vad man vill studera. Många blir mer motiverade när de börjar studera efter en paus.
-Det finns ändå risker. Om man inte har någon plan kan året kännas meningslöst, och det kan vara svårt att komma igång med pluggandet igen. Dessutom får de som söker direkt ibland tilläggspoäng.
+Det finns ändå risker. Om man inte har någon plan kan året kännas meningslöst, och det kan vara svårt att komma igång med pluggandet igen. Dessutom har förstagångssökande ofta bättre chanser att komma in.
 Mina egna planer är att jobba på hösten och resa i Sydamerika på våren. Samtidigt ska jag förbereda mig för inträdesprovet. Jag tror att ett välplanerat mellanår kan vara en av de bästa investeringarna i livet.`,
 l8:`Hur kan unga må bättre?
 Allt fler unga lider av stress, ensamhet och sömnbrist. Det är ett allvarligt problem som vi måste ta på allvar.
@@ -15143,7 +15137,7 @@ const PHRASE_BANK = [
    ['Aloittaa päälauseen – verbi heti perään', [['dessutom', 'lisäksi'], ['därför', 'siksi'], ['först', 'ensin'], ['sedan', 'sitten'], ['till slut', 'lopulta'], ['däremot', 'sen sijaan'], ['ändå', 'silti'], ['tyvärr', 'valitettavasti'], ['alltså', 'siis'], ['till exempel', 'esimerkiksi'], ['för det första', 'ensinnäkin'], ['slutligen', 'lopuksi'], ['sammanfattningsvis', 'yhteenvetona']]],
    ['Yhdistää lauseet – sanajärjestys ei muutu', [['och', 'ja'], ['men', 'mutta'], ['eller', 'tai'], ['för', 'sillä'], ['utan', 'vaan'], ['så', 'joten']]],
    ['Aloittaa sivulauseen – inte ennen verbiä', [['eftersom', 'koska'], ['att', 'että'], ['om', 'jos'], ['när', 'kun'], ['trots att', 'vaikka'], ['medan', 'sillä aikaa kun'], ['innan', 'ennen kuin'], ['så att', 'jotta'], ['därför att', 'koska']]]] },
- { id: 'rich', name: 'Vaihtelevat sanat', syn: [['bra', 'hyvä', ['utmärkt', 'toppen', 'värdefull', 'lyckad']], ['dålig', 'huono', ['usel', 'svag', 'otillräcklig']], ['viktig', 'tärkeä', ['avgörande', 'betydelsefull', 'central']], ['tycker', 'olla mieltä', ['anser', 'menar', 'upplever']], ['många', 'monta', ['flera', 'ett stort antal', 'en mängd']], ['svår', 'vaikea', ['krävande', 'utmanande', 'komplicerad']], ['rolig', 'hauska', ['underhållande', 'spännande', 'givande']], ['problem', 'ongelma', ['utmaning', 'svårighet', 'nackdel']], ['säga', 'sanoa', ['påstå', 'betona', 'nämna']], ['mycket', 'paljon / hyvin', ['oerhört', 'särskilt', 'ganska']], ['göra', 'tehdä', ['genomföra', 'skapa', 'åstadkomma']], ['få', 'saada', ['erhålla', 'skaffa', 'uppnå']]] },
+ { id: 'rich', name: 'Vaihtelevat sanat', syn: [['bra', 'hyvä', ['utmärkt', 'toppen', 'värdefull', 'lyckad']], ['dålig', 'huono', ['usel', 'svag', 'otillräcklig']], ['viktig', 'tärkeä', ['avgörande', 'betydelsefull', 'central']], ['tycker', 'olla mieltä', ['anser', 'menar', 'upplever']], ['många', 'monta', ['flera', 'ett stort antal', 'en mängd']], ['svår', 'vaikea', ['krävande', 'utmanande', 'komplicerad']], ['rolig', 'hauska', ['underhållande', 'spännande', 'givande']], ['problem', 'ongelma', ['utmaning', 'svårighet', 'nackdel']], ['säga', 'sanoa', ['påstå', 'betona', 'nämna']], ['mycket', 'paljon / hyvin', ['oerhört', 'särskilt', 'väldigt']], ['göra', 'tehdä', ['genomföra', 'skapa', 'åstadkomma']], ['få', 'saada', ['erhålla', 'skaffa', 'uppnå']]] },
  { id: 'comp', name: 'Vertailu ja muutos', rows: [['jämfört med …', 'verrattuna …'], ['i jämförelse med …', 'verrattuna …'], ['till skillnad från …', 'toisin kuin …'], ['precis som …', 'aivan kuten …'], ['lika viktigt som …', 'yhtä tärkeä kuin …'], ['allt fler / allt färre', 'yhä useammat / yhä harvemmat'], ['mer och mer', 'yhä enemmän'], ['ju mer …, desto bättre …', 'mitä enemmän …, sitä parempi …'], ['har ökat kraftigt', 'on kasvanut voimakkaasti'], ['har minskat något', 'on vähentynyt hieman'], ['i dag jämfört med förr', 'nykyään verrattuna ennen'], ['en stor skillnad är att …', 'suuri ero on se, että …'], ['både … och …', 'sekä … että …'], ['varken … eller …', 'ei … eikä …']] },
  { id: 'cause', name: 'Syy ja seuraus', rows: [['eftersom …', 'koska …'], ['på grund av …', 'jonkin takia'], ['tack vare …', 'jonkin ansiosta'], ['därför …', 'siksi …'], ['det beror på att …', 'se johtuu siitä, että …'], ['det leder till att …', 'se johtaa siihen, että …'], ['som en följd av …', 'jonkin seurauksena'], ['orsaken är att …', 'syy on se, että …'], ['det innebär att …', 'se tarkoittaa, että …'], ['det får konsekvenser för …', 'sillä on seurauksia …'], ['för att …', 'jotta …'], ['så att …', 'niin että …'], ['alltså …', 'siis …'], ['med andra ord …', 'toisin sanoen …']] },
  { id: 'polite', name: 'Kohteliaat pyynnöt ja ehdotukset', rows: [['Skulle du kunna …?', 'Voisitko …?'], ['Jag skulle vilja …', 'Haluaisin …'], ['Jag undrar om …', 'Mietin, voisiko …'], ['Vore det möjligt att …?', 'Olisiko mahdollista …?'], ['Jag skulle vara tacksam om …', 'Olisin kiitollinen, jos …'], ['Får jag fråga …?', 'Saanko kysyä …?'], ['Ska vi …?', 'Mennäänkö / tehdäänkö …?'], ['Vad sägs om att …?', 'Mitä jos …?'], ['Jag föreslår att …', 'Ehdotan, että …'], ['Det vore roligt om …', 'Olisi mukavaa, jos …'], ['Hör av dig om …', 'Ota yhteyttä, jos …'], ['Tack på förhand!', 'Kiitos etukäteen!'], ['Jag ber om ursäkt för …', 'Pyydän anteeksi …'], ['Förlåt att jag …', 'Anteeksi, että …']] },
@@ -18449,6 +18443,7 @@ function nounClass(e) { if (e.t !== 'N' || !e.pl || e.pl === '-') return ''; con
   return 'epäsäännöllinen monikko'; }
 function verbGroup(e) { if (e.t !== 'V' || !e.pret) return ''; const w = x => String(x || '').split(' ')[0]; const sv = w(e.sv), pret = w(e.pret), pres = w(e.pres);
   if (/s$/.test(sv) && !/ss$/.test(sv)) return 's-verbi (päättyy aina -s)';
+  if (['göra', 'veta', 'ha', 'kunna', 'vilja', 'säga', 'lägga', 'sälja', 'välja', 'sätta', 'heta', 'dölja', 'glädja', 'böra', 'skola', 'vänja', 'måste'].includes(sv)) return 'epäsäännöllinen verbi';
   const stem = sv.replace(/a$/, ''); const stems = [stem, stem.replace(/(.)\1$/, '$1'), stem.replace(/j$/, '')];
   if (!/a$/.test(sv) && /dde$/.test(pret)) return '3. ryhmä (lyhyt verbi: -r, -dde)';
   if (/ar$/.test(pres) && pret === stem + 'ade') return '1. ryhmä (-ar, -ade)';
@@ -18631,7 +18626,7 @@ function imperativeOf(v) { if (v.sv === 'vara') return 'var'; if (v.pres === v.s
 function passiveOf(v) { const p = v.pres; let pres; if (p === v.sv.slice(0, -1) && p.endsWith('r')) pres = p + 's'; else if (p.endsWith('ar') || (p.endsWith('r') && !p.endsWith('er'))) pres = p.slice(0, -1) + 's'; else if (p.endsWith('er')) { const st = p.slice(0, -2); pres = st.endsWith('s') ? st + 'es' : st + 's'; } else pres = p + 's'; const pret = alts(v.pret)[0] + 's'; return { pres, pret, sup: alts(v.sup)[0] + 's' }; }
 const PASSIVE_VERBS = ['bygga', 'sälja', 'köpa', 'skriva', 'läsa', 'öppna', 'stänga', 'städa', 'använda', 'publicera', 'diskutera', 'välja', 'anställa', 'förstöra', 'skydda', 'sortera', 'beställa', 'laga', 'baka', 'äta', 'dricka', 'betala', 'hyra', 'planera', 'skicka', 'dela', 'kritisera', 'tvätta', 'visa', 'besöka', 'förbjuda', 'tillåta', 'ändra', 'måla', 'lösa', 'kontrollera'];
 const strongVerbs = () => LEX.verbs.filter(v => { const p = alts(v.pret)[0]; return !/(de|te)$/.test(p) && !/s$/.test(v.sv) && v.sv !== 'måste'; });
-const weakVerbs = () => LEX.verbs.filter(v => /(ade|de|te)$/.test(alts(v.pret)[0]) && !/s$/.test(v.sv) && !['måste', 'vilja', 'kunna', 'veta', 'göra', 'säga', 'ha', 'lägga', 'sälja', 'välja', 'sätta'].includes(v.sv));
+const weakVerbs = () => LEX.verbs.filter(v => /(ade|de|te)$/.test(alts(v.pret)[0]) && !/s$/.test(v.sv) && !['måste', 'vilja', 'kunna', 'veta', 'göra', 'säga', 'ha', 'lägga', 'sälja', 'välja', 'sätta', 'böra', 'heta', 'dölja', 'glädja', 'vänja', 'skola'].includes(v.sv));
 const presVerbs = () => LEX.verbs.filter(v => !/s$/.test(v.sv) && v.sv !== 'måste');
 const SUBJ_ANY = ['jag', 'du', 'han', 'hon', 'vi', 'ni', 'de'];
 
@@ -18825,7 +18820,7 @@ function clozeItems(c, typed) { return clozeGaps(c).map((g, i) => { const prompt
    Sääntöpohjainen: löytää tyypillisiä suomenkielisen oppijan virheitä, mittaa pituuden YTL:n tapaan
    (merkit ilman välilyöntejä ja rivinvaihtoja) sekä kielellistä laajuutta. Ei korvaa opettajaa. */
 const PRON = '(jag|du|han|hon|hen|vi|ni|de|man|det|den)';
-const FRONT = ['i dag','idag','i går','igår','i morgon','imorgon','i kväll','i helgen','i fjol','i somras','i sommar','i vintras','i vinter','nu','sedan','sen','då','därför(?!\\s+att)','dessutom','tyvärr','ofta','ibland','alltid','aldrig','ändå','förra veckan','förra året','förra sommaren','förra helgen','nästa vecka','nästa år','nästa sommar','nästa helg','på morgonen','på kvällen','på kvällarna','på helgen','på helgerna','på sommaren','på vintern','på fritiden','på måndag','på tisdag','på onsdag','på torsdag','på fredag','på lördag','på söndag','efter skolan','efter gymnasiet','efter studenten','efter jobbet','efter lektionen','hemma','i finland','i sverige','i skolan','till exempel','enligt mig','först','till sist','slutligen','plötsligt','efteråt','annars','därefter','varje dag','varje morgon','varje kväll','varje vecka','varje sommar','till slut','i framtiden','i början','förut','tidigare','senare','oftast','kanske?'].filter(x => !x.endsWith('?'));
+const FRONT = ['i dag','idag','i går','igår','i morgon','imorgon','i kväll','i helgen','i fjol','i somras','i sommar','i vintras','i vinter','nu','därför(?!\\s+att)','dessutom','tyvärr','ofta','ibland','alltid','aldrig','ändå','förra veckan','förra året','förra sommaren','förra helgen','nästa vecka','nästa år','nästa sommar','nästa helg','på morgonen','på kvällen','på kvällarna','på helgen','på helgerna','på sommaren','på vintern','på fritiden','på måndag','på tisdag','på onsdag','på torsdag','på fredag','på lördag','på söndag','efter skolan','efter gymnasiet','efter studenten','efter jobbet','efter lektionen','hemma','i finland','i sverige','i skolan','till exempel','enligt mig','först','till sist','slutligen','plötsligt','efteråt','annars','därefter','varje dag','varje morgon','varje kväll','varje vecka','varje sommar','till slut','i framtiden','i början','förut','tidigare','senare','oftast','kanske?'].filter(x => !x.endsWith('?'));
 const SUBORD = ['när','om','eftersom','fast','fastän','trots att','medan','innan','efter att','även om','sedan','tills','då'];
 const SADV = '(inte|aldrig|alltid|ofta|redan|också|bara|sällan|gärna|kanske|verkligen)';
 const CAPWORDS = /(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))(Måndag|Tisdag|Onsdag|Torsdag|Fredag|Lördag|Söndag|Januari|Februari|Mars|April|Maj|Juni|Juli|Augusti|September|Oktober|November|December|Svenska|Finska|Engelska|Svensk|Finsk|Finländsk)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/g;
@@ -18859,8 +18854,9 @@ function analyzeText(text, prompt) {
   // 5. en/ett + (adj) + substantiivi
   findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))(en|ett)\s+([a-zåäö]+)(?:\s+([a-zåäö]+))?/giu, T, m => {
     const art = m[1].toLowerCase(), w1 = m[2].toLowerCase(), w2 = (m[3] || '').toLowerCase();
-    const g1 = LEX.nounG.get(w1); if (g1 && g1.size === 1 && !g1.has(art) && !LEX.adjForms.has(w1) && !LEX.verbForms.has(w1) && !LEX.nonNoun.has(w1)) { const g = [...g1][0]; add('Suku (en/ett)', 'g:subst-suku', 'virhe', `"${w1}" on ${g}-sana: "${g} ${w1}"`, m.index, m.index + m[1].length + 1 + m[2].length, `${g} ${w1}`); return null; }
-    const a = LEX.adjForms.get(w1), g2 = LEX.nounG.get(w2);
+    const FW = /^(för|till|med|på|i|av|om|som|och|men|att|när|där|här|så|då|nu|inte|mot|från|efter|under|över|vid|hos|utan|mellan|genom|per|än|eller|var|hur|vad|vem|man|en|ett)$/;
+    const g1 = LEX.nounG.get(w1); if (g1 && g1.size === 1 && !g1.has(art) && !LEX.adjForms.has(w1) && !LEX.verbForms.has(w1) && !LEX.nonNoun.has(w1) && !(/(ande|ende)$/.test(w1) && w2 && LEX.nounG.get(w2))) { const g = [...g1][0]; add('Suku (en/ett)', 'g:subst-suku', 'virhe', `"${w1}" on ${g}-sana: "${g} ${w1}"`, m.index, m.index + m[1].length + 1 + m[2].length, `${g} ${w1}`); return null; }
+    const a = LEX.adjForms.get(w1), g2 = FW.test(w2) ? null : LEX.nounG.get(w2);
     if (a && g2 && g2.size === 1) { const g = [...g2][0];
       if (g !== art) { add('Suku (en/ett)', 'g:subst-suku', 'virhe', `"${w2}" on ${g}-sana: "${g} … ${w2}"`, m.index, m.index + m[0].length); return null; }
       if (art === 'ett' && w1 === a.sv && a.neu !== a.sv && a.sv !== 'liten') add('Adjektiivin taivutus', 'g:adj-taivutus', 'virhe', `ett-sanan kanssa adjektiivi saa -t: "ett ${a.neu} ${w2}"`, m.index, m.index + m[0].length, `ett ${a.neu} ${w2}`);
@@ -18885,7 +18881,7 @@ function analyzeText(text, prompt) {
   findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))mycket\s+([a-zåäö]+)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/giu, T, m => { const nf = LEX.nounForm.get(m[1].toLowerCase()); if (nf && nf.i === 2 && nf.e.pl !== nf.e.sv) add('mycket / många', 'g:mycket-manga', 'virhe', `Monikko → "många ${m[1]}"`, m.index, m.index + m[0].length, `många ${m[1]}`); return null; });
   findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))många\s+([a-zåäö]+)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/giu, T, m => { const nf = LEX.nounForm.get(m[1].toLowerCase()); if (nf && nf.e.pl === '-' && nf.i === 0) add('mycket / många', 'g:mycket-manga', 'virhe', `Ainesana → "mycket ${m[1]}"`, m.index, m.index + m[0].length, `mycket ${m[1]}`); return null; });
   // 10. Isot alkukirjaimet keskellä lausetta
-  findAll(CAPWORDS, T, m => { if (starts.includes(m.index) || /^\s+[A-ZÅÄÖ]/.test(T.slice(m.index + m[0].length))) return null; add('Oikeinkirjoitus', null, 'virhe', `Ruotsissa pienellä: "${m[0].toLowerCase()}"`, m.index, m.index + m[0].length, m[0].toLowerCase()); return null; });
+  findAll(CAPWORDS, T, m => { const nx = (T.slice(m.index + m[0].length).match(/^\s+([A-Za-zÅÄÖåäö]+)/) || [])[1] || ''; if (starts.includes(m.index) || /^[A-ZÅÄÖ]/.test(nx) || (/^Svensk|^Finsk|^Finländsk|^Engelsk/.test(m[0]) && nx.length > 5 && !LEX.verbForms.has(nx.toLowerCase()) && !LEX.adjForms.has(nx.toLowerCase()))) return null; add('Oikeinkirjoitus', null, 'virhe', `Ruotsissa pienellä: "${m[0].toLowerCase()}"`, m.index, m.index + m[0].length, m[0].toLowerCase()); return null; });
   // 11. Lause alkaa pienellä
   findAll(/([.!?]\s+)([a-zåäö])/gu, T, m => { add('Oikeinkirjoitus', null, 'huomio', 'Lause alkaa isolla kirjaimella.', m.index + m[1].length, m.index + m[1].length + 1); return null; });
   // 12. dom / dej / mej (puhekieli)
@@ -18896,7 +18892,7 @@ function analyzeText(text, prompt) {
   findAll(/(^|[.!?]\s+)(Dem)\s+([a-zåäö]+)/gu, T, m => { if (!finiteForms.has(m[3])) return null; add('Pronominit', 'g:pron-pers', 'virhe', 'Subjektina "De"', m.index + m[1].length, m.index + m[0].length, 'De ' + m[3]); return null; });
   // 14. Suomalaistumat
   findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))i\s+Åland(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/gu, T, m => { add('Prepositiot', 'g:prep-paikka', 'virhe', 'Saarilla: "på Åland"', m.index, m.index + m[0].length, 'på Åland'); return null; });
-  findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))på\s+(Finland|Sverige|Helsingfors|Åbo|Vasa|Stockholm)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/gu, T, m => { add('Prepositiot', 'g:prep-paikka', 'virhe', `Maat ja kaupungit: "i ${m[1]}"`, m.index, m.index + m[0].length, `i ${m[1]}`); return null; });
+  findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))på\s+(Finland|Sverige|Helsingfors|Åbo|Vasa|Stockholm)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/gu, T, m => { if (/^\s+[A-ZÅÄÖa-zåäö]*(Akademi|akademi|universitet|stad|domkyrka|slott|station|centrum|teater|Teater)/.test(T.slice(m.index + m[0].length)) || /^\s+[A-ZÅÄÖ]/.test(T.slice(m.index + m[0].length))) return null; add('Prepositiot', 'g:prep-paikka', 'virhe', `Maat ja kaupungit: "i ${m[1]}"`, m.index, m.index + m[0].length, `i ${m[1]}`); return null; });
   findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))jag\s+har\s+(kallt|varmt|kall|varm)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/giu, T, m => { add('Suomalaistuma', null, 'virhe', m[1].startsWith('k') ? 'Minulla on kylmä → "jag fryser"' : 'Minulla on kuuma → "jag är varm" / "det är varmt"', m.index, m.index + m[0].length); return null; });
   findAll(/(^|[.!?]\s+)(Är|Var)\s+([a-zåäö]+t)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/gu, T, m => { if (m[3] && /^(det|detta|ditt|mitt|sitt|vårt|ert|allt|något|inget|ett)$/i.test(m[3])) return null; if (/^\s+det\b/i.test(T.slice(m.index + m[0].length))) return null; add('Muodollinen subjekti', 'g:det-finns', 'virhe', 'Ruotsin lauseessa tarvitaan subjekti: "Det är …"', m.index + m[1].length, m.index + m[0].length, 'Det ' + m[2].toLowerCase() + ' ' + m[3]); return null; });
   findAll(/(^|[.!?]\s+)(Regnar|Snöar|Blåser)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/gu, T, m => { if (m[3] && /^(det|detta|ditt|mitt|sitt|vårt|ert|allt|något|inget|ett)$/i.test(m[3])) return null; if (/^\s+det\b/i.test(T.slice(m.index + m[0].length))) return null; add('Muodollinen subjekti', 'g:det-finns', 'virhe', `"Det ${m[2].toLowerCase()}"`, m.index + m[1].length, m.index + m[0].length); return null; });
@@ -20212,7 +20208,7 @@ function upgradeCard() { return `<div class="card"><h3>${IC('brush', 'sm')} Moni
 // Soveltava kielioppi: sama lause muutetaan eri rakenteisiin (aikamuoto, kysymys, sivulause, käänteinen sanajärjestys)
 const TRANSFORMS = [
  { s: 'Han kommer inte i dag.', fi: 'Hän ei tule tänään.', past: 'Han kom inte i dag.', perf: 'Han har inte kommit i dag.', q: 'Kommer han inte i dag?', sub: 'Jag tror att han inte kommer i dag.', front: ['I dag', 'I dag kommer han inte.'] },
- { s: 'Vi äter middag klockan sex.', fi: 'Syömme päivällistä kello kuusi.', past: 'Vi åt middag klockan sex.', perf: 'Vi har ätit middag klockan sex.', q: 'Äter vi middag klockan sex?', sub: 'Jag tror att vi äter middag klockan sex.', front: ['Klockan sex', 'Klockan sex äter vi middag.'] },
+ { s: 'Vi äter middag klockan sex.', fi: 'Syömme päivällistä kello kuusi.', past: 'Vi åt middag klockan sex.', perf: 'Vi har ätit middag klockan sex.', q: 'Äter vi middag klockan sex?', sub: 'Jag tror att vi äter middag klockan sex.', front: ['Klockan sex', 'Klockan sex äter vi middag.'], noTense: true },
  { s: 'Hon skriver alltid sina läxor.', fi: 'Hän kirjoittaa aina läksynsä.', past: 'Hon skrev alltid sina läxor.', perf: 'Hon har alltid skrivit sina läxor.', q: 'Skriver hon alltid sina läxor?', sub: 'Jag tror att hon alltid skriver sina läxor.', front: ['Hemma', 'Hemma skriver hon alltid sina läxor.'] },
  { s: 'De bor i Vasa nu.', fi: 'He asuvat nyt Vaasassa.', past: 'De bodde i Vasa nu.', perf: 'De har bott i Vasa nu.', q: 'Bor de i Vasa nu?', sub: 'Jag tror att de bor i Vasa nu.', front: ['Nu', 'Nu bor de i Vasa.'], noTense: true },
  { s: 'Jag dricker aldrig kaffe.', fi: 'En koskaan juo kahvia.', past: 'Jag drack aldrig kaffe.', perf: 'Jag har aldrig druckit kaffe.', q: 'Dricker jag aldrig kaffe?', sub: 'Hon vet att jag aldrig dricker kaffe.', subStart: 'Hon vet att', front: ['Kaffe', 'Kaffe dricker jag aldrig.'] },
@@ -20343,7 +20339,7 @@ const SENT_RAW = [
  ['prep-paikka', 'Asun Ahvenanmaalla.', 'Jag bor på Åland.', 'Jag bor i Åland.'],
  ['prep-paikka', 'Hän on töissä sairaalassa.', 'Hon jobbar på ett sjukhus.|Hon arbetar på ett sjukhus.|Hon jobbar på sjukhuset.|Hon arbetar på sjukhuset.', 'Hon jobbar i ett sjukhus.'],
  ['prep-paikka', 'Olemme mummolla.', 'Vi är hos mormor.|Vi är hos farmor.', 'Vi är på mormor.'],
- ['det-finns', 'Kaupungissa on monta kahvilaa.', 'Det finns många kaféer i staden.|Det finns många kaféer i stan.|I staden finns det många kaféer.|Det finns många kaffeer i staden.'],
+ ['det-finns', 'Kaupungissa on monta kahvilaa.', 'Det finns många kaféer i staden.|Det finns många kaféer i stan.|I staden finns det många kaféer.'],
  ['det-finns', 'Onko täällä kauppaa?', 'Finns det en affär här?|Finns det någon affär här?|Finns det en butik här?', 'Är det en affär här?'],
  ['konditionaali', 'Jos olisin rikas, matkustaisin ympäri maailmaa.', 'Om jag var rik skulle jag resa jorden runt.|Om jag vore rik skulle jag resa jorden runt.|Om jag var rik skulle jag resa runt i världen.|Om jag vore rik skulle jag resa runt i världen.', 'Om jag var rik jag skulle resa jorden runt.'],
  ['konditionaali', 'Haluaisin kupin kahvia.', 'Jag skulle vilja ha en kopp kaffe.', 'Jag skulle vilja ha en kopp av kaffe.'],
@@ -30898,6 +30894,14 @@ helperDock = function () { const had = !!$('#hdock'); _helperDockR.apply(this, a
   document.addEventListener('click', e => { if (d.contains(e.target) || e.target.closest('#glossbox') || e.target.closest('[data-whyrule]')) return; if (!q.value.trim()) close(); }); };
 
 
+/* ===================== Kelly-sanaston käännöskorjaukset 7.12.2026 (tarkistettu Lexiniä vasten) ===================== */
+(function () { const FIXES = [['tunna', 'n', 'tynnyri'], ['tunna', 'v', 'ohentaa'], ['bräda', 'n', 'lauta'], ['bräda', 'v', 'laudoittaa'], ['planta', 'n', 'taimi'], ['planta', 'v', 'istuttaa'],
+  ['pina', 'n', 'piina, tuska'], ['pina', 'v', 'kiduttaa, piinata'], ['skrynkla', 'v', 'rypistää'], ['skrynkla', 'n', 'ryppy'], ['trasa', 'v', 'repiä riekaleiksi'], ['trasa', 'n', 'rätti, riekale'],
+  ['måtta', 'n', 'kohtuus'], ['måtta', 'v', 'tähdätä, kohdistaa'], ['smörja', 'v', 'voidella'], ['smörja', 'n', 'voide; töhnä, roska (ark.)'], ['knipa', 'v', 'nipistää'], ['knipa', 'n', 'pula, ahdinko'],
+  ['ådra', 'v', 'saada osakseen (ådra sig)'], ['ådra', 'n', 'suoni'], ['manifest', 't', 'julistus, manifesti'], ['haka', 'v', 'kiinnittää (koukulla); haka upp sig = juuttua'], ['försvinnande', 't', 'katoaminen'],
+  ['upplag', 't', 'varasto'], ['betäckning', 'n', 'suoja, peite'], ['arrest', 'n', 'aresti, pidätys'], ['bal', 'n', 'tanssiaiset; paali'], ['drastisk', 'a', 'raju, jyrkkä'], ['hjort', 'n', 'peura, saksanhirvi'], ['lamm', 't', 'karitsa, lammas']];
+  FIXES.forEach(([sv, pos, fi]) => KELLY.concat(KELLY_EXTRA).forEach(e => { if (e.sv === sv && e.pos === pos && e.src !== 'lexin') e.fi = fi; })); })();
+
 /* ===================== Lexin ruotsi–suomi-sanakirja (Institutet för språk och folkminnen, avoin data, sprakresurser.isof.se/lexin) 30.11.2026 =====================
    18 000 hakusanaa taivutusmuotoineen ja suomennoksineen. Täydentää sovelluksen omaa sanastoa: näkyy kääntäjässä, tekstien sanoja
    klikatessa ja sanahaussa. Sovelluksen omat sanat ovat etusijalla; Lexin vastaa niihin sanoihin, joita muualla ei ole. */
@@ -36105,7 +36109,7 @@ gobeläng|n|gobelängen;gobelänger|gobeliini|
 god|a|gott;goda|hyvä|god effekt~hyvä teho
 godartad|a|godartat;godartade|hyvänlaatuinen|en godartad svulst~hyvänlaatuinen kasvain
 godbit|n|godbiten;godbitar|makupala, herkkupala|
-goddag|i||hyvää päivää|
+god dag|i||hyvää päivää|
 godhet|n|godheten|hyvyys|Guds godhet~Jumalan hyvyys
 goding|n|godingen;godingar|hunajapupu|
 godis|t|godiset|makeiset, karkit|
