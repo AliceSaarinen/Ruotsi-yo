@@ -18855,7 +18855,7 @@ function analyzeText(text, prompt) {
   findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))(en|ett)\s+([a-zåäö]+)(?:\s+([a-zåäö]+))?/giu, T, m => {
     const art = m[1].toLowerCase(), w1 = m[2].toLowerCase(), w2 = (m[3] || '').toLowerCase();
     const FW = /^(för|till|med|på|i|av|om|som|och|men|att|när|där|här|så|då|nu|inte|mot|från|efter|under|över|vid|hos|utan|mellan|genom|per|än|eller|var|hur|vad|vem|man|en|ett)$/;
-    const g1 = LEX.nounG.get(w1); if (g1 && g1.size === 1 && !g1.has(art) && !LEX.adjForms.has(w1) && !LEX.verbForms.has(w1) && !LEX.nonNoun.has(w1) && !(/(ande|ende)$/.test(w1) && w2 && LEX.nounG.get(w2))) { const g = [...g1][0]; add('Suku (en/ett)', 'g:subst-suku', 'virhe', `"${w1}" on ${g}-sana: "${g} ${w1}"`, m.index, m.index + m[1].length + 1 + m[2].length, `${g} ${w1}`); return null; }
+    const g1 = LEX.nounG.get(w1); if (g1 && g1.size === 1 && !g1.has(art) && !LEX.adjForms.has(w1) && !LEX.verbForms.has(w1) && !LEX.nonNoun.has(w1) && !(/(ande|ende)$/.test(w1) && w2 && LEX.nounG.get(w2)) && !(w2 && !FW.test(w2) && adjAny(w1))) { const g = [...g1][0]; add('Suku (en/ett)', 'g:subst-suku', 'virhe', `"${w1}" on ${g}-sana: "${g} ${w1}"`, m.index, m.index + m[1].length + 1 + m[2].length, `${g} ${w1}`); return null; }
     const a = LEX.adjForms.get(w1), g2 = FW.test(w2) ? null : LEX.nounG.get(w2);
     if (a && g2 && g2.size === 1) { const g = [...g2][0];
       if (g !== art) { add('Suku (en/ett)', 'g:subst-suku', 'virhe', `"${w2}" on ${g}-sana: "${g} … ${w2}"`, m.index, m.index + m[0].length); return null; }
@@ -18869,7 +18869,7 @@ function analyzeText(text, prompt) {
   findAll(/(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))(den|det|de)\s+([a-zåäö]+)\s+([a-zåäö]+)(?:(?<=[A-Za-zÅÄÖåäöÉéÜü])(?![A-Za-zÅÄÖåäöÉéÜü])|(?<![A-Za-zÅÄÖåäöÉéÜü])(?=[A-Za-zÅÄÖåäöÉéÜü]))/giu, T, m => {
     const art = m[1].toLowerCase(), w1 = m[2].toLowerCase(), w2 = m[3].toLowerCase(); const a = LEX.adjForms.get(w1); if (!a || w1 === 'här' || w1 === 'där') return null;
     const nf = LEX.nounForm.get(w2); if (!nf || !isGenderSafe(nf.e.sv)) return null; const n = nf.e;
-    if ((nf.i === 0 || nf.i === 2) && n.def !== n.sv) { const fix = art === 'de' ? `de ${w1} ${n.pld}` : `${art} ${w1} ${n.def}`; add('Määräinen muoto', 'g:adj-maarainen', 'virhe', `Kaksoismääräisyys: myös substantiivi määräiseen muotoon: "${fix}"`, m.index, m.index + m[0].length, fix); return null; }
+    if ((nf.i === 0 || nf.i === 2) && n.def !== n.sv && !/^\s+som\b/i.test(T.slice(m.index + m[0].length))) { const fix = art === 'de' ? `de ${w1} ${n.pld}` : `${art} ${w1} ${n.def}`; add('Määräinen muoto', 'g:adj-maarainen', 'virhe', `Kaksoismääräisyys: myös substantiivi määräiseen muotoon: "${fix}"`, m.index, m.index + m[0].length, fix); return null; }
     if (nf.i === 1 && ((art === 'det' && n.g === 'en') || (art === 'den' && n.g === 'ett'))) add('Suku (en/ett)', 'g:subst-suku', 'virhe', `"${n.def}" on ${n.g}-sana → "${n.g === 'ett' ? 'det' : 'den'} ${w1} ${n.def}"`, m.index, m.index + m[0].length);
     return null; });
   // 7. mer/mest + vertailumuoto
@@ -54908,6 +54908,33 @@ function allFormsSpeech(e) { const F = formsOf(e); return F && F.list.length > 1
 const _vocabItemChk = vocabItem;
 vocabItem = function (e, mode) { const it = _vocabItemChk.apply(this, arguments); try { const all = e && allFormsSpeech(e); if (it && all) { const old = it.tts; it.tts = all; if (old && it.prompt) it.prompt = it.prompt.split(`data-say="${esc(old)}"`).join(`data-say="${esc(all)}"`); } } catch (err) { console.error(err); } return it; };
 
+/* 13.12: Homografit – sana voi olla sekä perusmuoto että toisen sanan taivutusmuoto (tunga = kieli / tung-adjektiivin monikko). Näytetään molemmat ja asetetaan lauseyhteyden mukaan sopivampi ensin. */
+(function () {
+  let REV = null; let PREV = '';
+  function rev() { if (REV) return REV; REV = new Map();
+    allEntries().forEach(e => { if (!e || e.t === 'W' || /\s/.test(e.sv)) return; const adj = e.t === 'A' || e.pos === 'a'; if (!(adj || isVerbE(e) || isNounE(e))) return;
+      const F = formsOf(e); if (!F || !F.list || !F.sure) return;
+      F.list.slice(1).forEach(f => { f = String(f).toLowerCase().replace(/^(en|ett|att) /, ''); if (!f || f === String(e.sv).toLowerCase()) return; if (!REV.has(f)) REV.set(f, []); REV.get(f).push(e); }); });
+    return REV; }
+  const ADJ_PREV = new Set('var är blev blir vara varit bli blivit mycket så för väldigt ganska lite de alla dessa mina dina sina våra era hans hennes deras många få inte helt ännu mer mest riktigt verkar kändes känns ser lika två tre fyra båda'.split(' '));
+  const NOUN_PREV = new Set('en ett min din sin hans hennes deras vår er den det ingen någon varje'.split(' '));
+  const isAdj = e => e.t === 'A' || e.pos === 'a';
+  const _lw = lookupWord;
+  lookupWord = function (w) { const r = _lw.apply(this, arguments); const lw = String(w || '').toLowerCase(); if (!r || !r.length || lw.length < 3) return r;
+    const have = new Set(r.map(e => String(e.sv).toLowerCase() + '|' + (isAdj(e) ? 'a' : isVerbE(e) ? 'v' : isNounE(e) ? 'n' : e.t)));
+    const extra = (rev().get(lw) || []).filter(e => { const k = String(e.sv).toLowerCase() + '|' + (isAdj(e) ? 'a' : isVerbE(e) ? 'v' : 'n'); if (have.has(k)) return false; have.add(k); return true; });
+    if (!extra.length) return r; let out = r.concat(extra);
+    const p = PREV; PREV = '';
+    if (p && ADJ_PREV.has(p)) out = out.filter(isAdj).concat(out.filter(e => !isAdj(e)));
+    else if (p && NOUN_PREV.has(p)) out = out.filter(isNounE).concat(out.filter(e => !isNounE(e)));
+    return out; };
+  function prevWord(g) { let n = g.previousSibling, s = ''; while (n && s.replace(/[^A-Za-zÅÄÖåäö ]/g, '').trim().split(/\s+/).filter(Boolean).length < 1) { if (/[.!?]/.test(n.textContent) && !s.trim()) { const t = n.textContent.split(/[.!?]/).pop(); s = t + s; if (!t.trim()) break; } else s = n.textContent + s; n = n.previousSibling; }
+    const ws = s.toLowerCase().split(/[^a-zåäöé]+/).filter(Boolean); return ws.length ? ws[ws.length - 1] : ''; }
+  document.addEventListener('click', ev => { const g = ev.target && ev.target.closest && ev.target.closest('[data-gl]'); PREV = g ? prevWord(g) : ''; }, true);
+})();
+
+/* 13.12: tarkistimen väärät hälytykset: adjektiivin t-muoto (ett tomt klassrum), de stora problem som … */
+function adjAny(w) { try { return (lookupWord(w) || []).some(e => (e.t === 'A' || e.pos === 'a') && String(e.sv).toLowerCase() !== String(w).toLowerCase()); } catch (_) { return false; } }
 document.addEventListener('DOMContentLoaded', init);
 
 </script></body></html>
