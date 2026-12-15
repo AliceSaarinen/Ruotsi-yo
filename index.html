@@ -54944,6 +54944,61 @@ vocabItem = function (e, mode) { const it = _vocabItemChk.apply(this, arguments)
 
 /* 13.12: tarkistimen väärät hälytykset: adjektiivin t-muoto (ett tomt klassrum), de stora problem som … */
 function adjAny(w) { try { return (lookupWord(w) || []).some(e => (e.t === 'A' || e.pos === 'a') && String(e.sv).toLowerCase() !== String(w).toLowerCase()); } catch (_) { return false; } }
+/* 15.12: Taulukkoharjoittelu – mikä tahansa teoriataulukko (esim. vahvat verbit) muuttuu harjoitukseksi: piilota sarakkeita, avaa solu kerrallaan ja arvioi itse (✓/✗) tai kirjoita vastaus. Väärin menneet voi kerrata uudelleen. */
+(function () {
+  const css = document.createElement('style'); css.textContent = `
+.tpbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:.86rem}.tpbar .tpopts{display:none;flex-wrap:wrap;gap:6px;align-items:center}.tpbar.open .tpopts{display:flex}
+.tpbar .tpsc{font-weight:600;color:var(--pri)}.tpbar .tplab{color:var(--muted)}
+td.tph{position:relative;cursor:pointer;background:var(--pri2)!important;color:transparent!important;user-select:none}td.tph *{visibility:hidden}
+td.tph::after{content:'?';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--pri);font-weight:700;visibility:visible}
+td.tph:hover::after{content:'näytä';font-weight:500;font-size:.8rem}td.tpok{background:#e3f1e0!important}td.tpno{background:#f8dcd8!important}
+td .tpg{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}td .tpg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 8px;cursor:pointer;font:inherit;font-size:.8rem;line-height:1.5}
+td .tpg .y{color:#3d7a3a}td .tpg .n{color:#b5493f}td input.tpin{width:100%;min-width:70px;box-sizing:border-box;font:inherit;padding:2px 6px;border:1px solid var(--pri);border-radius:8px;background:var(--card);color:var(--ink)}
+td .tpfix{display:block;font-size:.78rem;color:#b5493f}tr.tpoff{display:none}
+[data-theme=dark] td.tpok{background:#2c4a2a!important}[data-theme=dark] td.tpno{background:#5a2c28!important}`; document.head.appendChild(css);
+  const norm = s => String(s || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[.!?"”“'’]/g, '').replace(/\s+/g, ' ').trim();
+  const alts = s => { const n = norm(s); const a = n.split(/\s*[,;/–]\s*|\s+-\s+|\s+(?:el\.|eller|tai)\s+/).map(x => x.trim()).filter(Boolean); return new Set([n, ...a]); };
+  const okAns = (typed, cell) => { const A = alts(cell), t = norm(typed); if (!t) return false; if (A.has(t)) return true; return t.split(/\s*[,;/]\s*/).filter(Boolean).every(x => A.has(x)); };
+  function enhance(tbl) {
+    if (tbl.dataset.tp || tbl.closest('[contenteditable="true"], .nbwrap, #nbed, .tpno-practice')) return; tbl.dataset.tp = '1';
+    const trs = [...tbl.rows]; const hi = trs.findIndex(r => r.querySelector('th')); if (hi < 0) return; const head = trs[hi];
+    const cols = [...head.cells].map(c => c.innerText.trim()); const rows = trs.slice(hi + 1).filter(r => r.cells.length === cols.length && !r.querySelector('th'));
+    if (rows.length < 4 || cols.length < 2) return;
+    rows.forEach((r, i) => { r.dataset.tpi = i; [...r.cells].forEach(c => { c.dataset.tpv = c.innerText.trim(); c.dataset.tph0 = c.innerHTML; }); });
+    const hidden = new Set(); let typing = false, onlyWrong = false;
+    const bar = document.createElement('div'); bar.className = 'tpbar';
+    bar.innerHTML = `<button class="chipb tpgo" title="Piilota sarakkeita ja testaa, kuinka paljon osaat">🎯 Harjoittele taulukkoa</button><span class="tpopts"><span class="tplab">Piilota:</span>${cols.map((c, i) => `<button class="chipb" data-tpc="${i}">${esc(c || 'Sarake ' + (i + 1))}</button>`).join('')}
+      <span class="tplab">·</span><button class="chipb" data-tpm title="Avaa solu klikkaamalla ja arvioi itse, vai kirjoita vastaus">Tapa: näytä ja arvioi</button><button class="chipb" data-tpsh>Sekoita rivit</button><button class="chipb" data-tpw title="Näytä vain rivit, joissa oli virheitä, ja piilota ne uudelleen">Kertaa virheet</button><button class="chipb" data-tpr>Aloita alusta</button><span class="tpsc"></span></span>`;
+    tbl.parentNode.insertBefore(bar, tbl);
+    const cellsOf = i => rows.map(r => r.cells[i]);
+    const score = () => { const ok = tbl.querySelectorAll('td.tpok').length, no = tbl.querySelectorAll('td.tpno').length, left = tbl.querySelectorAll('td.tph').length;
+      bar.querySelector('.tpsc').textContent = hidden.size ? (ok + no ? `Osasit ${ok} / ${ok + no}` : '') + (left ? `${ok + no ? ' · ' : ''}jäljellä ${left}` : ok + no ? ' – valmis!' : '') : ''; };
+    const resetCell = c => { c.classList.remove('tph', 'tpok', 'tpno'); c.innerHTML = c.dataset.tph0; };
+    const hideCell = c => { resetCell(c); c.classList.add('tph'); };
+    const apply = () => { rows.forEach(r => [...r.cells].forEach((c, i) => hidden.has(i) ? hideCell(c) : resetCell(c))); rows.forEach(r => r.classList.remove('tpoff')); onlyWrong = false; score(); };
+    const grade = (c, ok, fix) => { c.classList.remove('tph'); c.innerHTML = c.dataset.tph0; c.classList.add(ok ? 'tpok' : 'tpno'); if (fix) { const s = document.createElement('span'); s.className = 'tpfix'; s.textContent = 'Kirjoitit: ' + fix; c.appendChild(s); } score(); };
+    const nextHidden = c => { const all = [...tbl.querySelectorAll('tr:not(.tpoff) td.tph')]; return all[0]; };
+    tbl.addEventListener('click', e => { const c = e.target.closest('td'); if (!c || !tbl.contains(c)) return;
+      const g = e.target.closest('.tpg button'); if (g) { e.stopPropagation(); grade(c, g.classList.contains('y')); return; }
+      if (!c.classList.contains('tph')) return; e.preventDefault(); e.stopPropagation();
+      if (!typing) { c.classList.remove('tph'); c.innerHTML = c.dataset.tph0; const s = document.createElement('span'); s.className = 'tpg'; s.innerHTML = '<button class="y" title="Osasin">✓</button><button class="n" title="En osannut">✗</button>'; c.appendChild(s); return; }
+      c.classList.remove('tph'); c.innerHTML = '<input class="tpin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kirjoita…">'; const inp = c.querySelector('input'); inp.focus();
+      inp.onkeydown = ev => { if (ev.key === 'Escape') { hideCell(c); score(); return; } if (ev.key !== 'Enter') return; ev.preventDefault(); const v = inp.value; const ok = okAns(v, c.dataset.tpv); grade(c, ok, ok ? '' : (v.trim() || '–')); const n = nextHidden(); if (n) n.click(); };
+    }, true);
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('tpgo')) { bar.classList.toggle('open'); if (!bar.classList.contains('open')) { hidden.clear(); $$('[data-tpc]', bar).forEach(x => x.classList.remove('on')); apply(); } else if (!hidden.size) { const i = cols.length > 2 ? cols.length - 1 : 1; /* oletuksena piilotetaan kaikki paitsi ensimmäinen */ for (let k = 1; k < cols.length; k++) if (!/suomeksi|merkitys/i.test(cols[k]) || cols.length === 2) hidden.add(k); if (!hidden.size) hidden.add(i); $$('[data-tpc]', bar).forEach(x => x.classList.toggle('on', hidden.has(+x.dataset.tpc))); apply(); } return; }
+      if (b.dataset.tpc != null) { const i = +b.dataset.tpc; hidden.has(i) ? hidden.delete(i) : hidden.add(i); b.classList.toggle('on', hidden.has(i)); apply(); return; }
+      if (b.hasAttribute('data-tpm')) { typing = !typing; b.textContent = typing ? 'Tapa: kirjoita vastaus' : 'Tapa: näytä ja arvioi'; b.classList.toggle('on', typing); apply(); return; }
+      if (b.hasAttribute('data-tpsh')) { const p = rows[0].parentNode; rows.slice().sort(() => Math.random() - .5).forEach(r => p.appendChild(r)); return; }
+      if (b.hasAttribute('data-tpr')) { const p = rows[0].parentNode; rows.slice().sort((a, z) => a.dataset.tpi - z.dataset.tpi).forEach(r => p.appendChild(r)); apply(); return; }
+      if (b.hasAttribute('data-tpw')) { const bad = rows.filter(r => r.querySelector('td.tpno')); if (!bad.length) { toast(tbl.querySelector('td.tpok') ? 'Ei virheitä kerrattavaksi – hienoa!' : 'Harjoittele ensin: avaa piilotettuja soluja ja arvioi ne.'); return; }
+        rows.forEach(r => r.classList.toggle('tpoff', !bad.includes(r))); bad.forEach(r => [...r.cells].forEach((c, i) => { if (hidden.has(i)) hideCell(c); })); onlyWrong = true; score(); return; } });
+  }
+  const scan = () => { const m = document.getElementById('main'); if (m) m.querySelectorAll('table.gt, table.vt, table.areas').forEach(enhance); };
+  let T = 0; const start = () => { const m = document.getElementById('main'); if (!m) return setTimeout(start, 300); new MutationObserver(() => { clearTimeout(T); T = setTimeout(scan, 80); }).observe(m, { childList: true, subtree: true }); scan(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
 document.addEventListener('DOMContentLoaded', init);
 
 </script></body></html>
