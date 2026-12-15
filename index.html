@@ -54967,7 +54967,7 @@ td .tpfix{display:block;font-size:.78rem;color:#b5493f}tr.tpoff{display:none}
     rows.forEach((r, i) => { r.dataset.tpi = i; [...r.cells].forEach(c => { c.dataset.tpv = c.innerText.trim(); c.dataset.tph0 = c.innerHTML; }); });
     const hidden = new Set(); let typing = false, onlyWrong = false;
     const bar = document.createElement('div'); bar.className = 'tpbar';
-    bar.innerHTML = `<button class="chipb tpgo" title="Piilota sarakkeita ja testaa, kuinka paljon osaat">🎯 Harjoittele taulukkoa</button><span class="tpopts"><span class="tplab">Piilota:</span>${cols.map((c, i) => `<button class="chipb" data-tpc="${i}">${esc(c || 'Sarake ' + (i + 1))}</button>`).join('')}
+    bar.innerHTML = `<button class="chipb tpgo" title="Piilota sarakkeita ja testaa, kuinka paljon osaat">${IC('target', 'sm')} Harjoittele taulukkoa</button><span class="tpopts"><span class="tplab">Piilota:</span>${cols.map((c, i) => `<button class="chipb" data-tpc="${i}">${esc(c || 'Sarake ' + (i + 1))}</button>`).join('')}
       <span class="tplab">·</span><button class="chipb" data-tpm title="Avaa solu klikkaamalla ja arvioi itse, vai kirjoita vastaus">Tapa: näytä ja arvioi</button><button class="chipb" data-tpsh>Sekoita rivit</button><button class="chipb" data-tpw title="Näytä vain rivit, joissa oli virheitä, ja piilota ne uudelleen">Kertaa virheet</button><button class="chipb" data-tpr>Aloita alusta</button><span class="tpsc"></span></span>`;
     tbl.parentNode.insertBefore(bar, tbl);
     const cellsOf = i => rows.map(r => r.cells[i]);
