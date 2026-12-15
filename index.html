@@ -207,7 +207,7 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
 .pbadge{font-family:system-ui;font-size:.8rem;font-weight:600;background:var(--pri2);color:var(--pri);border-radius:999px;padding:3px 10px;vertical-align:middle;letter-spacing:0}
 .wrap{flex-wrap:wrap}.row.wrap{gap:8px}
 .chipb{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 11px;font:inherit;font-size:.84rem;cursor:pointer;margin:2px 1px}
-.chipb:hover{border-color:var(--pri)}.chipb.on{background:var(--pri2);border-color:var(--pri);color:var(--pri);font-weight:600}
+.chipb:disabled{opacity:.4;cursor:default;border-color:var(--line)}.chipb:hover{border-color:var(--pri)}.chipb.on{background:var(--pri2);border-color:var(--pri);color:var(--pri);font-weight:600}
 .chipb .x{border:0;background:none;color:inherit;font-size:1rem;cursor:pointer;padding:0 0 0 4px;line-height:1}
 .timechips{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
 .linkbtn{background:none;border:0;color:var(--pri);cursor:pointer;font:inherit;padding:4px 0;text-align:left}.linkbtn.bad{color:var(--bad)}
@@ -21489,19 +21489,28 @@ function inkVArrow(raw, strokes, w) { const L = pathLen(raw); if (L > 90 || L < 
 const INK_HL = { '#3d322c': '#e6ddd6', '#c46f66': '#f6d3ce', '#6f9a6c': '#d3eacf', '#5d8fb5': '#cfe3f2', '#8a7cc4': '#e1daf6', '#d8a63c': '#f8e6ad' };
 const inkSvg = (s, i) => `<g data-i="${i}" class="ink ${s.k}"><path d="${s.d}" stroke="${s.k === 'hl' ? (INK_HL[s.c] || s.c) : s.c}" stroke-width="${s.k === 'hl' ? s.w * 4 : s.w}" ${s.k === 'hl' ? 'stroke-opacity=".75" style="mix-blend-mode:multiply"' : ''} fill="none"/>${s.ah ? `<path d="${s.ah}" stroke="${s.c}" stroke-width="${s.w}" fill="none"/>` : ''}</g>`;
 const INK_COLORS = ['#3d322c', '#c46f66', '#6f9a6c', '#5d8fb5', '#8a7cc4', '#d8a63c'];
-let INK = { tool: 'pen', c: '#3d322c', w: 3 };
+let INK = { tool: 'pen', c: '#3d322c', w: 3 }; const INK_HIST = new WeakMap();
 function inkToolbar(id) { return `<div class="inkbar" id="${id}"><b class="small">${IC('brush', 'sm')} Piirto</b>
   ${[['pen', 'Kynä', 'Vapaa piirto – viiva pyöristetään. Piirrä viivan päähän pieni V, niin siitä tulee nuoli.'], ['arrow', 'Nuoli', 'Jokaisesta vedosta tulee siisti nuoli'], ['shape', 'Muoto', 'Ympyrä, suorakulmio tai suora viiva tunnistetaan automaattisesti'], ['hl', 'Korostin', 'Läpikuultava korostusviiva'], ['erase', 'Pyyhin', 'Napauta piirrosta tai vedä sen yli – koko piirros poistuu kerralla']].map(([k, l, t]) => `<button class="chipb ${INK.tool === k ? 'on' : ''}" data-ink="${k}" title="${t}">${l}</button>`).join('')}
   <span class="inkc">${INK_COLORS.map(c => `<button class="dot ${INK.c === c ? 'on' : ''}" data-inkc="${c}" style="background:${c}" aria-label="väri"></button>`).join('')}</span>
   <span>${[2, 3, 5].map(w => `<button class="chipb ${INK.w === w ? 'on' : ''}" data-inkw="${w}">${w === 2 ? 'ohut' : w === 3 ? 'keski' : 'paksu'}</button>`).join('')}</span>
-  <button class="chipb" data-inkundo>Kumoa</button><button class="btn tiny primary" data-inkdone>Valmis</button></div>`; }
+  <button class="chipb" data-inkundo title="Kumoa (Ctrl+Z)">↶ Kumoa</button><button class="chipb" data-inkredo title="Tee uudelleen (Ctrl+Y tai Ctrl+Shift+Z)">↷ Uudelleen</button><button class="btn tiny primary" data-inkdone>Valmis</button></div>`; }
 /* Yleinen piirtokerros: svg = piirtopinta, cap = elementti, joka ottaa osoittimen vastaan, toLocal = näytön koordinaatit → tallennuskoordinaatit */
 function inkAttach({ svg, cap, toLocal, strokes, onSave, bar }) {
   const paint = () => { svg.innerHTML = strokes().map(inkSvg).join(''); }; paint(); let cur = null, curEl = null, erasing = false;
+  /* Kumoa / tee uudelleen: koko piirroksen tila tallennetaan ennen jokaista muutosta (myös pyyhintä ja nuoleksi muuttaminen). Historia säilyy, vaikka piirtotila suljetaan välillä. */
+  const H = INK_HIST.get(strokes()) || { u: [], r: [] }; INK_HIST.set(strokes(), H); const snap = () => JSON.stringify(strokes());
+  const restore = j => { const S = strokes(); S.length = 0; JSON.parse(j).forEach(x => S.push(x)); paint(); onSave(); updH(); };
+  const rec = () => { H.u.push(snap()); if (H.u.length > 300) H.u.shift(); H.r = []; updH(); };
+  const undo = () => { if (!H.u.length) return; H.r.push(snap()); restore(H.u.pop()); };
+  const redo = () => { if (!H.r.length) return; H.u.push(snap()); restore(H.r.pop()); };
+  const updH = () => { if (!bar) return; const u = $('[data-inkundo]', bar), r = $('[data-inkredo]', bar); if (u) u.disabled = !H.u.length; if (r) r.disabled = !H.r.length; };
+  const key = e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || !document.contains(cap)) return; const t = e.target, tg = (t.tagName || '').toLowerCase(); if (tg === 'input' || tg === 'textarea') return; const k = e.key.toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); redo(); } }; document.addEventListener('keydown', key, true);
   const down = e => { if (e.button > 0) return; e.preventDefault(); cap.setPointerCapture && cap.setPointerCapture(e.pointerId);
     if (INK.tool === 'erase') { erasing = true; eraseAt(e); return; } cur = [toLocal(e)]; curEl = document.createElementNS('http://www.w3.org/2000/svg', 'path'); curEl.setAttribute('fill', 'none'); curEl.setAttribute('stroke', INK.tool === 'hl' ? (INK_HL[INK.c] || INK.c) : INK.c); if (INK.tool === 'hl') curEl.setAttribute('stroke-opacity', '.75'); curEl.setAttribute('stroke-width', INK.tool === 'hl' ? INK.w * 4 : INK.w); curEl.setAttribute('stroke-linecap', 'round'); curEl.setAttribute('stroke-linejoin', 'round'); if (INK.tool === 'hl') curEl.setAttribute('stroke-opacity', '.38'); svg.appendChild(curEl); };
   const move = e => { if (erasing) return eraseAt(e); if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; (evs.length ? evs : [e]).forEach(ev => cur.push(toLocal(ev))); curEl.setAttribute('d', 'M' + cur.map(q => f1(q[0]) + ' ' + f1(q[1])).join(' L')); };
-  const up = () => { if (erasing) { erasing = false; return; } if (!cur) return; const raw = cur; cur = null; curEl.remove();
+  const up = () => { if (erasing) { erasing = false; return; } if (!cur) return; const raw = cur; cur = null; curEl.remove(); rec();
     if (raw.length < 2 || pathLen(raw) < 3) { if (raw.length) { const q = raw[0]; strokes().push({ k: 'pen', c: INK.c, w: INK.w, d: `M${f1(q[0])} ${f1(q[1])} L${f1(q[0] + 0.1)} ${f1(q[1])}` }); } paint(); onSave(); return; }
     const S = strokes(); if (INK.tool === 'pen' && inkVArrow(raw, S, INK.w)) { paint(); onSave(); return; }
     const r = inkBeautify(raw, INK.tool, INK.w); const st = { k: INK.tool, c: INK.c, w: INK.w, d: r.d }; if (r.ah) st.ah = r.ah; if (INK.tool === 'pen') st.pts = rdp(raw, 1.5).map(q => [f1(q[0]), f1(q[1])]);
@@ -21510,13 +21519,13 @@ function inkAttach({ svg, cap, toLocal, strokes, onSave, bar }) {
   const eraseAt = e => { const p = toLocal(e), q = toLocal({ clientX: e.clientX + 12, clientY: e.clientY }); const tol = Math.max(4, Math.abs(q[0] - p[0]));
     const pt = new DOMPoint(p[0], p[1]); let hit = -1;
     $$('g.ink', svg).forEach(g => { if (hit >= 0) return; $$('path', g).forEach(pa => { if (hit >= 0) return; const w0 = pa.getAttribute('stroke-width'); pa.setAttribute('stroke-width', Math.max(+w0 || 1, tol * 2)); try { if (pa.isPointInStroke(pt)) hit = +g.dataset.i; } catch (_) {} pa.setAttribute('stroke-width', w0); }); });
-    if (hit >= 0) { strokes().splice(hit, 1); paint(); onSave(); } };
+    if (hit >= 0) { rec(); strokes().splice(hit, 1); paint(); onSave(); } };
   cap.addEventListener('pointerdown', down); cap.addEventListener('pointermove', move); cap.addEventListener('pointerup', up); cap.addEventListener('pointercancel', up);
   if (bar) { $$('[data-ink]', bar).forEach(b => b.onclick = () => { INK.tool = b.dataset.ink; $$('[data-ink]', bar).forEach(x => x.classList.toggle('on', x === b)); cap.classList.toggle('erasing', INK.tool === 'erase'); });
     $$('[data-inkc]', bar).forEach(b => b.onclick = () => { INK.c = b.dataset.inkc; $$('[data-inkc]', bar).forEach(x => x.classList.toggle('on', x === b)); });
     $$('[data-inkw]', bar).forEach(b => b.onclick = () => { INK.w = +b.dataset.inkw; $$('[data-inkw]', bar).forEach(x => x.classList.toggle('on', x === b)); });
-    $('[data-inkundo]', bar).onclick = () => { strokes().pop(); paint(); onSave(); }; }
-  return { paint, detach() { cap.removeEventListener('pointerdown', down); cap.removeEventListener('pointermove', move); cap.removeEventListener('pointerup', up); cap.removeEventListener('pointercancel', up); } }; }
+    $('[data-inkundo]', bar).onclick = undo; const rb = $('[data-inkredo]', bar); if (rb) rb.onclick = redo; updH(); }
+  return { paint, undo, redo, detach() { document.removeEventListener('keydown', key, true); cap.removeEventListener('pointerdown', down); cap.removeEventListener('pointermove', move); cap.removeEventListener('pointerup', up); cap.removeEventListener('pointercancel', up); } }; }
 
 /* ===================== Taulukot ===================== */
 const TBL_TEMPLATES = [
